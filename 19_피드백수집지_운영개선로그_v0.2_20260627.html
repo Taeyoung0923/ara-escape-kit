@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI를 깨워라 · 피드백 수집지 & 운영 개선 로그</title>
+<style>
+  :root{
+    --ink:#16261d;--moss:#2f6b4f;--moss-dk:#1f4a37;--gold:#b08a3e;
+    --parch:#f4efe2;--parch-dk:#e7ddc6;--line:#c9bd9f;--danger:#9a4a2f;
+    --eye:#3a6ea5;--brain:#7a5aa6;--body:#b06a3a;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:var(--ink);background:#cdbf9d;margin:0;padding:8mm;}
+  .page{width:210mm;min-height:297mm;margin:0 auto 8mm;background:#fff;padding:14mm 15mm;}
+  .header{background:radial-gradient(circle at 50% 25%, rgba(176,138,62,.14), transparent 60%),var(--moss-dk);
+    color:var(--parch);border-radius:5px;padding:8mm;text-align:center;margin-bottom:6mm;}
+  .header .eyebrow{font-size:9.5pt;letter-spacing:.22em;color:var(--gold);font-weight:700;}
+  .header h1{font-size:20pt;color:#fff;margin:2mm 0 1mm;}
+  .header p{font-size:10pt;color:var(--parch-dk);margin:0;}
+  .meta{display:flex;gap:6mm;font-size:9.5pt;color:#6f6451;margin-bottom:5mm;}
+  .meta span{border-bottom:1px solid var(--line);min-width:28mm;display:inline-block;margin-left:1mm;}
+  h2{font-size:13pt;color:var(--moss-dk);margin:6mm 0 3mm;border-left:4px solid var(--gold);padding-left:3mm;}
+  p{font-size:10pt;line-height:1.6;}
+  .q{font-size:10.5pt;font-weight:600;margin:4mm 0 2mm;color:var(--ink);}
+  /* 별점/이모지 척도 */
+  .scale{display:flex;gap:3mm;margin-bottom:2mm;}
+  .scale .opt{flex:1;border:1px solid var(--line);border-radius:4px;padding:2.5mm;text-align:center;font-size:9pt;background:var(--parch);}
+  .scale .opt .em{font-size:15pt;display:block;}
+  .writeline{border-bottom:1px solid var(--line);height:8mm;margin:2mm 0;}
+  table{width:100%;border-collapse:collapse;font-size:9.2pt;margin:2mm 0 4mm;}
+  th,td{border:1px solid var(--line);padding:3mm;text-align:left;vertical-align:top;}
+  th{background:var(--parch-dk);color:var(--moss-dk);font-weight:700;}
+  td.fill{background:#fffef9;height:9mm;}
+  .zone-cell{color:#fff;font-weight:700;text-align:center;}
+  .z-eye{background:var(--eye);}.z-brain{background:var(--brain);}.z-body{background:var(--body);}
+  .lead{font-size:10pt;color:#5a503d;background:var(--parch-dk);border-left:4px solid var(--gold);
+    padding:3.5mm 5mm;border-radius:3px;line-height:1.6;margin-bottom:5mm;}
+  .foot{margin-top:7mm;font-size:8.3pt;color:#7a6e54;border-top:1px solid var(--line);padding-top:3mm;line-height:1.5;}
+  @media print{body{background:#fff;padding:0;}.page{margin:0;}@page{size:A4;margin:13mm;}}
+</style>
+</head>
+<body>
+
+<!-- 학생 피드백 수집지 -->
+<div class="page">
+  <div class="header">
+    <p class="eyebrow">STUDENT FEEDBACK · 학생용</p>
+    <h1>아라를 깨운 뒤 — 나의 기록</h1>
+    <p>오늘 활동은 어땠나요? 솔직하게 적어 주세요!</p>
+  </div>
+
+  <div class="meta">이름(또는 팀)<span></span> 날짜<span></span></div>
+
+  <p class="lead">정답이 없는 질문이에요. 여러분의 생각이 다음 친구들의 게임을 더 좋게 만듭니다.</p>
+
+  <h2>① 오늘 게임은 얼마나 재미있었나요?</h2>
+  <div class="scale">
+    <div class="opt"><span class="em">😖</span>별로</div>
+    <div class="opt"><span class="em">🙂</span>그럭저럭</div>
+    <div class="opt"><span class="em">😀</span>재미있음</div>
+    <div class="opt"><span class="em">🤩</span>최고</div>
+  </div>
+
+  <h2>② 구역별 난이도 (체크)</h2>
+  <table>
+    <tr><th style="width:30mm;">구역</th><th>쉬웠다</th><th>적당했다</th><th>어려웠다</th></tr>
+    <tr><td class="zone-cell z-eye">눈(대칭·회전)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="zone-cell z-brain">뇌(길찾기)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="zone-cell z-body">몸(로보독)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+
+  <p class="q">③ 가장 기억에 남는 순간은?</p>
+  <div class="writeline"></div><div class="writeline"></div>
+
+  <p class="q">④ 가장 어려웠던 부분과, 그걸 어떻게 풀었나요?</p>
+  <div class="writeline"></div><div class="writeline"></div>
+
+  <p class="q">⑤ 오늘 쓴 수학이 실제 어디에 쓰일 것 같나요?</p>
+  <div class="writeline"></div><div class="writeline"></div>
+
+  <p class="q">⑥ 우리 팀의 협력은 어땠나요? (별점 ☆에 색칠)</p>
+  <p style="font-size:16pt;letter-spacing:3mm;">☆ ☆ ☆ ☆ ☆</p>
+
+  <p class="q">⑦ 다음 친구들에게 한마디!</p>
+  <div class="writeline"></div>
+</div>
+
+<!-- 운영 개선 로그 -->
+<div class="page">
+  <div class="header" style="background:#5a6e60;">
+    <p class="eyebrow">OPERATION IMPROVEMENT LOG · 운영자용</p>
+    <h1>운영 개선 로그</h1>
+    <p>매 회차 후 기록 → 3층 역추적으로 개선점 분류</p>
+  </div>
+
+  <div class="meta">운영일<span></span> 회차<span></span> 작성자<span></span></div>
+
+  <p class="lead">현장에서 발생한 문제를 <b>어느 층의 문제인지</b> 분류해 기록한다. 이 분류가 다음 개선의 방향을 결정한다 — 인스턴스만 고칠지, 어댑터를 손볼지, 커널까지 볼지.</p>
+
+  <h2>① 회차 요약</h2>
+  <table>
+    <tr><th style="width:34mm;">항목</th><th>기록</th></tr>
+    <tr><td>완료 팀 / 전체 팀</td><td class="fill"></td></tr>
+    <tr><td>평균 소요 시간</td><td class="fill"></td></tr>
+    <tr><td>가장 막힌 구역</td><td class="fill"></td></tr>
+    <tr><td>힌트 사용 빈도(구역별)</td><td class="fill"></td></tr>
+  </table>
+
+  <h2>② 문제점 — 3층 역추적 진단</h2>
+  <p class="note" style="font-size:9pt;color:#7a6e54;">발생한 문제를 아래 표에 적고, 어느 층 문제인지 표시한다. (분류 기준은 하단 참조)</p>
+  <table>
+    <tr><th>발생한 문제</th><th style="width:22mm;">추정 층</th><th style="width:44mm;">개선 방향</th></tr>
+    <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+
+  <h2>③ 층 분류 기준 (가이드)</h2>
+  <table>
+    <tr><th style="width:40mm;">증상</th><th style="width:30mm;">추정 층</th><th>조치</th></tr>
+    <tr><td>시간 부족·인원·공간 문제</td><td><b>제3층</b> 인스턴스</td><td>이 회차 파라미터만 조정(시간·팀 크기·변형 세트)</td></tr>
+    <tr><td>특정 수학 개념 연결이 약함·학년 안 맞음</td><td><b>제2층</b> 어댑터</td><td>개념-메커니즘 매핑·평가 프레임 손질 후 재생성</td></tr>
+    <tr><td>힌트·난이도 곡선·진행 구조 자체 문제</td><td><b>제1층</b> 커널</td><td>설계 원칙·메커니즘 차원 검토(파급 큼, 신중히)</td></tr>
+    <tr><td>로보독·조명·음향 등 물리 문제</td><td>시스템 밖</td><td>장비·시설 차원 대응(프롬프트 설계 영역 아님)</td></tr>
+  </table>
+
+  <h2>④ 다음 회차 반영 사항</h2>
+  <div class="writeline"></div><div class="writeline"></div><div class="writeline"></div>
+
+  <p class="foot">검증 범위 — 설계서 v0.2와 온톨로지의 역방향 검증(3층 역추적) 원리에 근거한 운영 관리 양식이다. 누적된 로그는 파일럿 데이터로서 차기 버전(v0.3) 개선의 근거가 된다.</p>
+</div>
+</body>
+</html>

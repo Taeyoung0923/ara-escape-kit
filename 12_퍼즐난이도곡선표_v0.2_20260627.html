@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI를 깨워라 · 퍼즐 난이도 곡선표</title>
+<style>
+  :root{
+    --ink:#16261d;--moss:#2f6b4f;--moss-dk:#1f4a37;--gold:#b08a3e;
+    --parch:#f4efe2;--parch-dk:#e7ddc6;--line:#c9bd9f;--danger:#9a4a2f;
+    --eye:#3a6ea5;--brain:#7a5aa6;--body:#b06a3a;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:var(--ink);background:#cdbf9d;margin:0;padding:8mm;}
+  .page{width:210mm;min-height:297mm;margin:0 auto 8mm;background:#fff;padding:14mm 15mm;}
+  .header{background:radial-gradient(circle at 50% 25%, rgba(176,138,62,.14), transparent 60%),var(--moss-dk);
+    color:var(--parch);border-radius:5px;padding:8mm;text-align:center;margin-bottom:7mm;}
+  .header .eyebrow{font-size:9.5pt;letter-spacing:.22em;color:var(--gold);font-weight:700;}
+  .header h1{font-size:22pt;color:#fff;margin:2mm 0 1mm;}
+  .header p{font-size:10pt;color:var(--parch-dk);margin:0;}
+
+  .eyebrow{font-size:9pt;letter-spacing:.2em;color:var(--gold);font-weight:700;}
+  h2{font-size:14pt;color:var(--moss-dk);margin:6mm 0 3mm;border-left:4px solid var(--gold);padding-left:3mm;}
+  p{font-size:10.5pt;line-height:1.65;}
+  .lead{font-size:10.5pt;color:#5a503d;background:var(--parch-dk);border-left:4px solid var(--gold);
+    padding:4mm 5mm;border-radius:3px;line-height:1.65;}
+  .curve-wrap{background:var(--parch);border:1px solid var(--line);border-radius:4px;padding:6mm 4mm 3mm;margin:4mm 0;}
+  .curve-cap{font-size:9pt;color:#7a6e54;text-align:center;margin-top:2mm;}
+  table{width:100%;border-collapse:collapse;font-size:9.6pt;margin:2mm 0 5mm;}
+  th,td{border:1px solid var(--line);padding:2.8mm 3mm;text-align:left;vertical-align:top;}
+  th{background:var(--parch-dk);color:var(--moss-dk);font-weight:700;}
+  .zone-cell{color:#fff;font-weight:700;text-align:center;}
+  .z-tut{background:var(--moss);}.z-eye{background:var(--eye);}.z-brain{background:var(--brain);}.z-body{background:var(--body);}.z-fin{background:var(--moss-dk);}
+  .bar{height:5mm;border-radius:3px;background:linear-gradient(90deg,var(--moss),var(--gold));}
+  .bar.b1{width:22%;}.bar.b2{width:48%;}.bar.b3{width:70%;}.bar.b4{width:62%;}.bar.b5{width:40%;}
+  .foot{margin-top:8mm;font-size:8.3pt;color:#7a6e54;border-top:1px solid var(--line);padding-top:3mm;line-height:1.5;}
+  @media print{body{background:#fff;padding:0;}.page{margin:0;}@page{size:A4;margin:13mm;}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <p class="eyebrow">DIFFICULTY CURVE · 난이도 설계</p>
+    <h1>퍼즐 난이도 곡선표</h1>
+    <p>AI를 깨워라 — 중1~2 골든 샘플 v0.2 · 60분</p>
+  </div>
+
+  <p class="lead">좋은 방탈출은 난이도가 <b>'쉬움 → 점증 → 절정 → 통합'</b>으로 흐른다. 너무 쉬우면 지루하고(과소 부하), 너무 어려우면 좌절한다(과부하). 학생의 실력과 도전이 균형을 이루는 <b>몰입 구간(플로우)</b>에 머물도록 각 퍼즐의 인지 부하를 설계한다.</p>
+
+  <h2>① 난이도·몰입 곡선</h2>
+  <div class="curve-wrap">
+    <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+      <line x1="55" y1="255" x2="730" y2="255" stroke="#c9bd9f" stroke-width="2"/>
+      <line x1="55" y1="30" x2="55" y2="255" stroke="#c9bd9f" stroke-width="2"/>
+      <text x="45" y="42" font-size="11" fill="#7a6e54" text-anchor="end">높음</text>
+      <text x="45" y="253" font-size="11" fill="#7a6e54" text-anchor="end">낮음</text>
+      <!-- 몰입 밴드 -->
+      <path d="M55,210 L730,70 L730,130 L55,250 Z" fill="rgba(47,107,79,.10)"/>
+      <text x="600" y="118" font-size="10" fill="#2f6b4f">몰입 구간(플로우)</text>
+      <!-- 난이도 곡선 -->
+      <polyline points="100,225 230,180 390,95 540,120 680,150"
+        fill="none" stroke="#b08a3e" stroke-width="3.5"/>
+      <circle cx="100" cy="225" r="5" fill="#2f6b4f"/>
+      <circle cx="230" cy="180" r="5" fill="#3a6ea5"/>
+      <circle cx="390" cy="95" r="6" fill="#7a5aa6"/>
+      <circle cx="540" cy="120" r="5" fill="#b06a3a"/>
+      <circle cx="680" cy="150" r="5" fill="#1f4a37"/>
+      <text x="100" y="245" font-size="10" fill="#2f6b4f" text-anchor="middle">퍼즐0</text>
+      <text x="230" y="200" font-size="10" fill="#3a6ea5" text-anchor="middle">눈</text>
+      <text x="390" y="82" font-size="10.5" fill="#7a5aa6" text-anchor="middle">뇌(절정)</text>
+      <text x="540" y="140" font-size="10" fill="#b06a3a" text-anchor="middle">몸</text>
+      <text x="680" y="170" font-size="10" fill="#1f4a37" text-anchor="middle">최종</text>
+    </svg>
+    <p class="curve-cap">튜토리얼로 가볍게 진입 → 눈에서 첫 도전 → 뇌에서 난이도 절정 → 몸은 체감 난이도 완화(물리적 재미) → 최종은 통합(인지 부하는 낮으나 성취 최대).</p>
+  </div>
+
+  <h2>② 구역별 난이도 분해</h2>
+  <table>
+    <tr><th style="width:20mm;">구역</th><th style="width:30mm;">상대 난이도</th><th>인지 부하 요인</th><th style="width:30mm;">예상 시간</th></tr>
+    <tr><td class="zone-cell z-tut">퍼즐0</td><td><div class="bar b1"></div></td><td>규칙 이해(좌표 읽기) 1가지. 실패해도 부담 없음</td><td>4분</td></tr>
+    <tr><td class="zone-cell z-eye">눈</td><td><div class="bar b2"></div></td><td>변환 2단계(대칭+회전) 동시 처리</td><td>8분</td></tr>
+    <tr><td class="zone-cell z-brain">뇌</td><td><div class="bar b3"></div></td><td>경우의 수 나열+거리 계산+함정 회피(최다 요소)</td><td>10분</td></tr>
+    <tr><td class="zone-cell z-body">몸</td><td><div class="bar b4"></div></td><td>계산은 단순하나 물리 조작·측정 변수 추가</td><td>9분</td></tr>
+    <tr><td class="zone-cell z-fin">최종</td><td><div class="bar b5"></div></td><td>새 계산 없음. 앞 결과 통합·입력</td><td>5분</td></tr>
+  </table>
+
+  <h2>③ 난이도 조절 레버 (현장 조정용)</h2>
+  <table>
+    <tr><th style="width:24mm;">구역</th><th>더 쉽게 ▼</th><th>더 어렵게 ▲</th></tr>
+    <tr><td class="zone-cell z-eye">눈</td><td>대칭만(회전 생략) / 거울 실물 제공</td><td>회전 각도 추가 / 격자 확대</td></tr>
+    <tr><td class="zone-cell z-brain">뇌</td><td>경로 수 3개로 축소 / 거리 미리 표기</td><td>경로 5~6개 / 함정 경로 추가</td></tr>
+    <tr><td class="zone-cell z-body">몸</td><td>보폭 미리 제공 / 정수 딱 떨어지는 값</td><td>회전각 포함 / 다단계 목표</td></tr>
+  </table>
+
+  <h2>④ 스캐폴딩(디딤돌) 설계 — 막힘 방지</h2>
+  <p>각 구역은 막혔을 때 <b>'개념→절차→직접'</b> 3단계 힌트가 디딤돌처럼 받쳐준다(봉인 힌트 카드 연동). 핵심은 <b>'정답을 주지 않고 다음 한 걸음만'</b> 안내하는 것이다. 또한 앞 구역의 성공 경험이 다음 구역의 자신감으로 이어지도록, 난이도 절정(뇌) 직후 체감 난이도가 낮은 몸(물리적 재미)을 배치해 긴장을 풀어준다.</p>
+
+  <p class="foot">검증 범위 — 설계서 v0.2 본문과 불변 커널의 플로우·인지부하 원리에 근거한 콘텐츠 인스턴스(제3층) 설계다. 실제 체감 난이도와 시간은 파일럿에서 측정·보정해야 한다(현장 판단 우선).</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI를 깨워라 · 조명 점등 시나리오</title>
+<style>
+  :root{
+    --ink:#16261d;--moss:#2f6b4f;--moss-dk:#1f4a37;--gold:#b08a3e;
+    --parch:#f4efe2;--parch-dk:#e7ddc6;--line:#c9bd9f;--danger:#9a4a2f;
+    --eye:#3a6ea5;--brain:#7a5aa6;--body:#b06a3a;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:var(--ink);background:#cdbf9d;margin:0;padding:8mm;}
+  .page{width:210mm;min-height:297mm;margin:0 auto 8mm;background:#fff;padding:14mm 15mm;}
+  .header{background:radial-gradient(circle at 50% 25%, rgba(176,138,62,.14), transparent 60%),var(--moss-dk);
+    color:var(--parch);border-radius:5px;padding:8mm;text-align:center;margin-bottom:7mm;}
+  .header .eyebrow{font-size:9.5pt;letter-spacing:.22em;color:var(--gold);font-weight:700;}
+  .header h1{font-size:21pt;color:#fff;margin:2mm 0 1mm;}
+  .header p{font-size:10pt;color:var(--parch-dk);margin:0;line-height:1.6;}
+  h2{font-size:14pt;color:var(--moss-dk);margin:6mm 0 3mm;border-left:4px solid var(--gold);padding-left:3mm;}
+  p{font-size:10.5pt;line-height:1.65;}
+  .lead{font-size:10.5pt;color:#5a503d;background:var(--parch-dk);border-left:4px solid var(--gold);
+    padding:4mm 5mm;border-radius:3px;line-height:1.65;}
+  /* 조명 상태 다이어그램 */
+  .lightmap{display:flex;gap:3mm;margin:4mm 0;flex-wrap:wrap;}
+  .ls{flex:1;min-width:34mm;border:1px solid var(--line);border-radius:5px;padding:4mm;text-align:center;background:var(--parch);}
+  .ls .dot{width:14mm;height:14mm;border-radius:50%;margin:0 auto 2mm;border:2px solid var(--moss-dk);}
+  .ls .nm{font-size:9pt;font-weight:700;color:var(--moss-dk);}
+  .ls .st{font-size:8pt;color:#7a6e54;margin-top:1mm;}
+  .off{background:#2a2a2a;} .dim{background:#5a5040;} .eyeon{background:var(--eye);}
+  .brainon{background:var(--brain);} .bodyon{background:var(--body);} .allon{background:#f4d97a;}
+  table{width:100%;border-collapse:collapse;font-size:9.2pt;margin:2mm 0 5mm;}
+  th,td{border:1px solid var(--line);padding:2.6mm 3mm;text-align:left;vertical-align:top;}
+  th{background:var(--parch-dk);color:var(--moss-dk);font-weight:700;}
+  .cue-id{font-weight:800;color:var(--danger);white-space:nowrap;}
+  .foot{margin-top:8mm;font-size:8.3pt;color:#7a6e54;border-top:1px solid var(--line);padding-top:3mm;line-height:1.5;}
+  @media print{body{background:#fff;padding:0;}.page{margin:0;}@page{size:A4;margin:13mm;}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <p class="eyebrow">LIGHTING SCENARIO · 점등 연출</p>
+    <h1>조명 점등 시나리오</h1>
+    <p>AI를 깨워라 v0.2 · 구역이 하나씩 '살아나는' 연출 설계<br>(조명 장비 제어는 현장 영역 — 이 문서는 '언제 어떤 조명'의 시나리오)</p>
+  </div>
+
+  <p class="lead">조명은 '아라가 단계적으로 깨어난다'를 <b>눈에 보이게</b> 만드는 장치다. 어두운 시작에서 구역을 풀 때마다 그 구역에 빛이 들어오고, 마지막엔 공간 전체가 밝아진다. 학생은 자신의 성공이 공간을 밝히는 것을 직접 본다.</p>
+
+  <h2>① 조명 상태 흐름</h2>
+  <div class="lightmap">
+    <div class="ls"><div class="dot off"></div><div class="nm">도입</div><div class="st">전체 암전<br>비상등만</div></div>
+    <div class="ls"><div class="dot eyeon"></div><div class="nm">눈 성공</div><div class="st">1구역 점등<br>(청색)</div></div>
+    <div class="ls"><div class="dot brainon"></div><div class="nm">뇌 성공</div><div class="st">2구역 점등<br>(보라)</div></div>
+    <div class="ls"><div class="dot bodyon"></div><div class="nm">몸 성공</div><div class="st">3구역 점등<br>(주황)</div></div>
+    <div class="ls"><div class="dot allon"></div><div class="nm">재기동</div><div class="st">전체 밝게<br>(따뜻한 백색)</div></div>
+  </div>
+
+  <h2>② 조명 큐 시트</h2>
+  <table>
+    <tr><th style="width:14mm;">큐</th><th style="width:30mm;">트리거</th><th>조명 동작</th><th style="width:26mm;">전환 속도</th></tr>
+    <tr><td class="cue-id">LQ01</td><td>도입 시작</td><td>전체 소등 → 비상등(붉은 기) only. 긴장 조성</td><td>즉시(암전)</td></tr>
+    <tr><td class="cue-id">LQ02</td><td>퍼즐0 상자 개방</td><td>입구/공용 구역에 은은한 워크라이트 점등(작업 가능 밝기)</td><td>2초 페이드인</td></tr>
+    <tr><td class="cue-id">LQ03</td><td>눈 코드 성공</td><td>1구역 청색 조명 점등 + 약한 점멸 후 안정</td><td>3초 페이드+점멸</td></tr>
+    <tr><td class="cue-id">LQ04</td><td>뇌 코드 성공</td><td>2구역 보라 조명 점등</td><td>3초 페이드</td></tr>
+    <tr><td class="cue-id">LQ05</td><td>몸 미션 성공</td><td>3구역 주황 조명 점등 + 트랙 라인 조명 강조</td><td>3초 페이드</td></tr>
+    <tr><td class="cue-id">LQ06</td><td>최종 통합 입력</td><td>전 구역 순차 점멸 → 전체 따뜻한 백색으로 풀업(각성 연출)</td><td>5초 시퀀스</td></tr>
+    <tr><td class="cue-id">LQ07</td><td>디브리핑</td><td>전체 균일 백색 유지(필기·대화 가능 밝기)</td><td>유지</td></tr>
+    <tr><td class="cue-id">LQ-E</td><td>비상 상황</td><td>즉시 전체 백색 풀업(안전 최우선 — 연출보다 우선)</td><td>즉시</td></tr>
+  </table>
+
+  <h2>③ 장비 사양 (택1)</h2>
+  <table>
+    <tr><th style="width:34mm;">구성 수준</th><th>장비</th><th>제어</th></tr>
+    <tr><td><b>풀(연출 강조)</b></td><td>구역별 RGB LED 바/par 조명 + DMX 컨트롤러</td><td>큐 버튼/앱으로 LQ 시퀀스 실행</td></tr>
+    <tr><td><b>중(간이)</b></td><td>구역별 색 전구(스마트 전구) 3색</td><td>스마트폰 앱·음성으로 켜기</td></tr>
+    <tr><td><b>최소(수동)</b></td><td>구역별 색 셀로판 씌운 스탠드/리모컨 전구</td><td>운영자 수동 점등(아래 백업)</td></tr>
+  </table>
+
+  <h2>④ 수동 운영 백업</h2>
+  <p>자동 제어가 없어도 연출은 가능하다. 운영자(또는 보조 진행자)가 각 구역 성공 시 해당 구역 스탠드를 <b>손으로 켜면</b> 된다. 핵심 원칙은 <b>'성공 = 빛'</b> 의 1:1 대응뿐이다. 색이 없으면 흰 조명을 구역별로 순차 점등해도 '깨어남'의 느낌은 충분히 전달된다.</p>
+  <p style="color:var(--danger);font-weight:600;font-size:9.5pt;">⚠ 안전 우선 — 암전 구간에도 학생 이동 경로·계단·로보독 트랙은 항상 최소 조도를 확보한다. 완전한 어둠은 금지.</p>
+
+  <p class="foot">검증 범위 — 실전 대본 v0.2의 [큐] 지시에 근거한 조명 연출 설계다(콘텐츠 인스턴스/제3층). 실제 조명 장비 선정·전기 안전·설치는 현장 영역이며 시설 안전 기준을 우선한다.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI를 깨워라 · 안전 점검 일지</title>
+<style>
+  :root{
+    --ink:#16261d;--moss:#2f6b4f;--moss-dk:#1f4a37;--gold:#b08a3e;
+    --parch:#f4efe2;--parch-dk:#e7ddc6;--line:#c9bd9f;--danger:#9a4a2f;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:var(--ink);background:#cdbf9d;margin:0;padding:8mm;}
+  .page{width:210mm;min-height:297mm;margin:0 auto 8mm;background:#fff;padding:14mm 15mm;}
+  .header{background:#7a2f1c;color:#fff;border-radius:5px;padding:8mm;text-align:center;margin-bottom:6mm;}
+  .header .eyebrow{font-size:9.5pt;letter-spacing:.22em;color:#f4d97a;font-weight:700;}
+  .header h1{font-size:21pt;color:#fff;margin:2mm 0 1mm;}
+  .header p{font-size:10pt;color:#f0d9d2;margin:0;}
+  .meta{display:flex;gap:6mm;font-size:9.5pt;color:#6f6451;margin-bottom:5mm;}
+  .meta span{border-bottom:1px solid var(--line);min-width:32mm;display:inline-block;margin-left:1mm;}
+  h2{font-size:13pt;color:var(--danger);margin:6mm 0 3mm;border-left:4px solid var(--danger);padding-left:3mm;display:flex;align-items:center;gap:2mm;}
+  p{font-size:10pt;line-height:1.6;}
+  table{width:100%;border-collapse:collapse;font-size:9.3pt;margin:2mm 0 4mm;}
+  th,td{border:1px solid var(--line);padding:3mm;text-align:left;vertical-align:top;}
+  th{background:var(--parch-dk);color:var(--moss-dk);font-weight:700;}
+  .chk{width:14mm;text-align:center;}
+  .box{display:inline-block;width:5mm;height:5mm;border:1.5px solid var(--danger);border-radius:1px;}
+  td.fill{background:#fffef9;height:8mm;}
+  .lead{font-size:10pt;color:#5a503d;background:#fdf3ef;border-left:4px solid var(--danger);
+    padding:3.5mm 5mm;border-radius:3px;line-height:1.6;margin-bottom:5mm;}
+  .critical{background:#fdf3ef;border:1.5px solid var(--danger);border-radius:4px;padding:4mm 5mm;margin:3mm 0;}
+  .critical .t{color:var(--danger);font-weight:800;margin-bottom:2mm;}
+  .foot{margin-top:7mm;font-size:8.3pt;color:#7a6e54;border-top:1px solid var(--line);padding-top:3mm;line-height:1.5;}
+  @media print{body{background:#fff;padding:0;}.page{margin:0;}@page{size:A4;margin:13mm;}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <p class="eyebrow">SAFETY CHECK LOG</p>
+    <h1>⚠ 안전 점검 일지</h1>
+    <p>AI를 깨워라 v0.2 · 운영 전·중·후 안전 기록</p>
+  </div>
+
+  <div class="meta">운영일<span></span> 회차<span></span> 점검자<span></span></div>
+
+  <p class="lead">이 게임은 <b>로보독(이동 기계)·전기 조명·디지털 장비</b>를 다룬다. 매 운영마다 아래 점검을 수행·서명하고 보관한다. 안전은 연출·진행보다 항상 우선한다.</p>
+
+  <h2>① 운영 전 점검 (T-30분)</h2>
+  <table>
+    <tr><th>점검 항목</th><th class="chk">확인</th><th style="width:40mm;">이상 시 조치</th></tr>
+    <tr><td>로보독 배터리 70% 이상</td><td class="chk"><span class="box"></span></td><td class="fill"></td></tr>
+    <tr><td>로보독 보행 트랙 양옆 1m 안전 공간 확보</td><td class="chk"><span class="box"></span></td><td class="fill"></td></tr>
+    <tr><td>비상정지 버튼 위치 확인·동작 테스트</td><td class="chk"><span class="box"></span></td><td class="fill"></td></tr>
+    <tr><td>전기 배선·멀티탭 정리(걸림·과부하 없음)</td><td class="chk"><span class="box"></span></td><td class="fill"></td></tr>
+    <tr><td>이동 동선·계단 최소 조도 확보(완전 암전 금지)</td><td class="chk"><span class="box"></span></td><td class="fill"></td></tr>
+    <tr><td>교구 모서리·파손 점검(베임·찔림 위험)</td><td class="chk"><span class="box"></span></td><td class="fill"></td></tr>
+    <tr><td>비상구·소화기 위치 확인</td><td class="chk"><span class="box"></span></td><td class="fill"></td></tr>
+  </table>
+
+  <h2>② 학생 입장 시 안내 (필수 고지)</h2>
+  <table>
+    <tr><th>고지 내용</th><th class="chk">완료</th></tr>
+    <tr><td>로보독 보행 중 트랙 양옆으로 물러서기</td><td class="chk"><span class="box"></span></td></tr>
+    <tr><td>비상정지 버튼 위치와 사용법</td><td class="chk"><span class="box"></span></td></tr>
+    <tr><td>뛰지 않기·기물 위로 올라가지 않기</td><td class="chk"><span class="box"></span></td></tr>
+    <tr><td>몸이 불편하면 즉시 운영자에게 알리기</td><td class="chk"><span class="box"></span></td></tr>
+  </table>
+
+  <h2>③ 운영 중 모니터링</h2>
+  <table>
+    <tr><th>항목</th><th class="chk">이상無</th><th>특이사항</th></tr>
+    <tr><td>로보독 작동 정상(폭주·이탈 없음)</td><td class="chk"><span class="box"></span></td><td class="fill"></td></tr>
+    <tr><td>학생 안전거리 유지</td><td class="chk"><span class="box"></span></td><td class="fill"></td></tr>
+    <tr><td>장비 과열·이상 냄새 없음</td><td class="chk"><span class="box"></span></td><td class="fill"></td></tr>
+  </table>
+
+  <div class="critical">
+    <div class="t">⚠ 즉시 중단 기준</div>
+    <p style="margin:0;">로보독 폭주·이탈, 장비 과열·발화·이상 냄새, 학생 부상, 정전 등 발생 시 — <b>비상정지 + 전체 조명 점등 + 게임 즉시 중단</b>. 연출보다 안전이 절대 우선.</p>
+  </div>
+
+  <h2>④ 사고·이상 기록</h2>
+  <table>
+    <tr><th style="width:24mm;">시각</th><th>내용</th><th style="width:40mm;">조치·결과</th></tr>
+    <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+
+  <h2>⑤ 운영 후 마감</h2>
+  <table>
+    <tr><th>항목</th><th class="chk">완료</th></tr>
+    <tr><td>로보독 전원 차단·충전 거치</td><td class="chk"><span class="box"></span></td></tr>
+    <tr><td>전기 장비 전원 차단</td><td class="chk"><span class="box"></span></td></tr>
+    <tr><td>교구 정리·파손품 분리</td><td class="chk"><span class="box"></span></td></tr>
+    <tr><td>이상 항목 다음 운영 전 보고</td><td class="chk"><span class="box"></span></td></tr>
+  </table>
+
+  <div class="meta" style="margin-top:6mm;">점검자 서명<span></span> 책임자 확인<span></span></div>
+
+  <p class="foot">검증 범위 — 설계서 v0.2의 안전 원칙(로보독·전기·동선)에 근거한 양식이다. 본 일지는 일반 권고이며, 운영 기관의 안전 규정·법정 기준·시설 매뉴얼이 항상 우선한다.</p>
+</div>
+</body>
+</html>

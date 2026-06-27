@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI를 깨워라 · 아라 음성 녹음 대본</title>
+<style>
+  :root{
+    --ink:#16261d;--moss:#2f6b4f;--moss-dk:#1f4a37;--gold:#b08a3e;
+    --parch:#f4efe2;--parch-dk:#e7ddc6;--line:#c9bd9f;--danger:#9a4a2f;
+    --eye:#3a6ea5;--brain:#7a5aa6;--body:#b06a3a;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:var(--ink);background:#cdbf9d;margin:0;padding:8mm;}
+  .confid{position:sticky;top:0;text-align:center;font-size:8pt;letter-spacing:.26em;
+    color:#fff;background:var(--gold);padding:1.5mm;border-radius:3px;margin-bottom:6mm;z-index:5;}
+  .page{width:210mm;min-height:297mm;margin:0 auto 8mm;background:#fff;padding:14mm 15mm;}
+
+  .cover{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    background:radial-gradient(circle at 50% 28%, rgba(176,138,62,.16), transparent 55%),var(--moss-dk);
+    color:var(--parch);min-height:250mm;border-radius:4px;}
+  .cover .sigil{font-size:42pt;color:var(--gold);}
+  .cover .eyebrow{font-size:10.5pt;letter-spacing:.24em;color:var(--gold);font-weight:700;margin:3mm 0;}
+  .cover h1{font-size:27pt;color:#fff;margin:0 0 2mm;}
+  .cover .en{font-size:11.5pt;font-style:italic;color:var(--parch-dk);}
+  .cover .how{margin-top:11mm;font-size:10pt;color:var(--parch-dk);line-height:1.9;max-width:140mm;}
+
+  .eyebrow{font-size:9pt;letter-spacing:.2em;color:var(--gold);font-weight:700;}
+  h1.sec{font-size:19pt;color:var(--moss-dk);margin:0 0 1mm;}
+  .sec-rule{height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:3mm 0 5mm;border:0;}
+  h2{font-size:13.5pt;color:var(--moss-dk);margin:6mm 0 3mm;border-left:4px solid var(--gold);padding-left:3mm;}
+  p{font-size:10.5pt;line-height:1.65;}
+  .lead{font-size:10.5pt;color:#5a503d;line-height:1.65;background:var(--parch-dk);
+    border-left:4px solid var(--gold);padding:4mm 5mm;border-radius:3px;}
+
+  /* TTS 세팅 박스 */
+  .tts{background:var(--parch);border:1px solid var(--line);border-radius:5px;padding:5mm;margin:4mm 0;}
+  .tts .tt{font-size:9pt;letter-spacing:.14em;color:var(--gold);font-weight:700;text-transform:uppercase;margin-bottom:3mm;}
+  table{width:100%;border-collapse:collapse;font-size:9.6pt;margin:2mm 0;}
+  th,td{border:1px solid var(--line);padding:2.5mm 3mm;text-align:left;vertical-align:top;}
+  th{background:var(--parch-dk);color:var(--moss-dk);font-weight:700;}
+
+  /* 녹음 트랙 카드 */
+  .track{border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:5mm;break-inside:avoid;}
+  .track-head{display:flex;align-items:center;gap:3mm;padding:3mm 5mm;color:#fff;}
+  .track-head .id{font-size:11pt;font-weight:800;background:rgba(255,255,255,.22);
+    padding:.8mm 3.5mm;border-radius:10px;letter-spacing:.04em;}
+  .track-head .ttl{font-size:11.5pt;font-weight:700;flex:1;}
+  .track-head .stage{font-size:8.5pt;opacity:.92;}
+  .t-intro .track-head{background:var(--moss-dk);}
+  .t-tut .track-head{background:var(--moss);}
+  .t-eye .track-head{background:var(--eye);}
+  .t-brain .track-head{background:var(--brain);}
+  .t-body .track-head{background:var(--body);}
+  .t-fin .track-head{background:var(--gold);}
+  .track-body{padding:4mm 5mm;background:#fff;}
+
+  .say{font-size:13pt;line-height:1.55;color:var(--ink);font-weight:600;
+    background:var(--parch);border-radius:4px;padding:3.5mm 4mm;margin:0 0 3mm;}
+  .say .q{color:var(--gold);}
+  .direct{display:flex;flex-wrap:wrap;gap:2mm 4mm;font-size:9pt;color:#5a503d;}
+  .direct span{display:inline-flex;align-items:center;gap:1.5mm;}
+  .direct b{color:var(--moss-dk);}
+  .tone-pill{font-size:8.3pt;font-weight:700;color:#fff;padding:.5mm 2.5mm;border-radius:9px;}
+  .lvl0{background:#8a8170;} .lvl1{background:var(--eye);}
+  .lvl2{background:var(--brain);} .lvl3{background:var(--body);} .lvl4{background:var(--moss);}
+  .alt{margin-top:2mm;font-size:8.8pt;color:#7a6e54;border-top:1px dashed var(--line);padding-top:2mm;}
+  .alt b{color:var(--danger);}
+
+  .foot{margin-top:8mm;font-size:8.3pt;color:#7a6e54;border-top:1px solid var(--line);padding-top:3mm;line-height:1.5;}
+
+  @media print{body{background:#fff;padding:0;}.page{margin:0;}.confid{position:static;}@page{size:A4;margin:13mm;}}
+</style>
+</head>
+<body>
+<div class="confid">아라 음성 녹음 대본 · 성우/TTS 제작용 · 굵은 문장만 녹음</div>
+
+<!-- 표지 -->
+<div class="page cover">
+  <div class="sigil">◬</div>
+  <p class="eyebrow">VOICE RECORDING SCRIPT · ARA</p>
+  <h1>아라 음성 녹음 대본</h1>
+  <p class="en">The Voice of ARA — for Voice Actor / TTS</p>
+  <p class="how">아라(AI 캐릭터)의 대사만 모은 녹음용 대본입니다.<br>
+    각 트랙은 <b>트랙번호 · 재생 시점 · 녹음 톤 · 속도 · 효과</b> 지시를 포함합니다.<br>
+    핵심 연출은 <b>회복 단계가 오를수록 점점 또렷하고 밝게</b>입니다.<br>
+    성우는 굵은 문장만 읽고, TTS는 아래 세팅 표를 참고하세요.</p>
+</div>
+
+<!-- 제작 가이드 -->
+<div class="page">
+  <p class="eyebrow">PRODUCTION GUIDE</p>
+  <h1 class="sec">녹음 · TTS 제작 가이드</h1>
+  <hr class="sec-rule">
+
+  <p class="lead">아라의 목소리는 게임의 감정선을 끌고 가는 핵심 장치입니다. <b>저전력(끊김·잡음) → 재기동(또렷·밝음)</b> 으로 5단계에 걸쳐 회복되도록 녹음하면, 학생이 '내가 아라를 살리고 있다'는 실감을 갖습니다.</p>
+
+  <h2>회복 단계별 음성 톤 (5단계)</h2>
+  <table>
+    <tr><th style="width:24mm;">단계</th><th>음질·말투</th><th>속도</th><th>효과음</th></tr>
+    <tr><td><span class="tone-pill lvl0">L0 저전력</span></td><td>약하고 끊김, 띄엄띄엄, 잡음 섞임</td><td>매우 느림(0.8×)</td><td>지직·노이즈, 끊기는 글리치</td></tr>
+    <tr><td><span class="tone-pill lvl1">L1 눈복구</span></td><td>시각 표현이 또렷, 여전히 느림</td><td>느림(0.9×)</td><td>약한 노이즈 잔존</td></tr>
+    <tr><td><span class="tone-pill lvl2">L2 뇌복구</span></td><td>논리적·또렷, 농담 가능</td><td>보통(1.0×)</td><td>노이즈 거의 제거</td></tr>
+    <tr><td><span class="tone-pill lvl3">L3 몸복구</span></td><td>거의 정상, 들뜬 기대감</td><td>보통~약간 빠름</td><td>맑은 톤</td></tr>
+    <tr><td><span class="tone-pill lvl4">L4 재기동</span></td><td>완전히 또렷하고 밝음, 따뜻함</td><td>경쾌(1.05×)</td><td>밝은 부팅 사운드</td></tr>
+  </table>
+
+  <div class="tts">
+    <p class="tt">TTS 세팅 권장값 (참고)</p>
+    <table>
+      <tr><th>항목</th><th>L0~L1 (회복 전)</th><th>L2~L4 (회복 후)</th></tr>
+      <tr><td>음색</td><td>중성~소년/소녀 톤, 약간 낮게</td><td>같은 음색, 밝게</td></tr>
+      <tr><td>속도(rate)</td><td>0.8~0.9×</td><td>1.0~1.05×</td></tr>
+      <tr><td>높낮이(pitch)</td><td>약간 낮음</td><td>기본~약간 높음</td></tr>
+      <tr><td>끊김 표현</td><td>말줄임표(…)에서 0.4~0.6초 쉼 삽입</td><td>자연스러운 쉼</td></tr>
+      <tr><td>후처리</td><td>라디오/로파이 필터 + 노이즈</td><td>필터 제거, 클린</td></tr>
+    </table>
+    <p style="font-size:8.8pt;color:#7a6e54;margin:2mm 0 0;">※ 말줄임표(…)는 '쉼' 지시입니다. TTS에서는 쉼표·마침표나 SSML break로 바꿔 넣으세요. 잡음·필터는 TTS 출력 후 오디오 편집에서 입히면 됩니다.</p>
+  </div>
+
+  <h2>파일 네이밍 권장</h2>
+  <p><code>ARA_트랙번호_단계_내용.wav</code> &nbsp;예: <code>ARA_T01_L0_도움요청.wav</code> · <code>ARA_T05_L2_뇌복구.wav</code><br>
+  운영 앱/태블릿에서 트랙번호 순서대로 재생할 수 있게 번호를 앞에 둡니다.</p>
+</div>
+
+<!-- 트랙 본문 -->
+<div class="page">
+  <p class="eyebrow">TRACK LIST</p>
+  <h1 class="sec">녹음 트랙 — 아라 대사</h1>
+  <hr class="sec-rule">
+
+  <!-- T01 -->
+  <div class="track t-intro">
+    <div class="track-head"><span class="id">T01</span><span class="ttl">도움 요청 (도입)</span><span class="stage">S1 도입</span></div>
+    <div class="track-body">
+      <p class="say"><span class="q">"</span>…도와… 줘… 나는… 지금… 좌표로만… 말할 수 있어… 부탁이야…<span class="q">"</span></p>
+      <div class="direct">
+        <span><b>톤</b> <span class="tone-pill lvl0">L0 저전력</span></span>
+        <span><b>속도</b> 매우 느림</span>
+        <span><b>효과</b> 잡음·끊김 강하게</span>
+        <span><b>감정</b> 절박하지만 약함</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- T02 -->
+  <div class="track t-tut">
+    <div class="track-head"><span class="id">T02</span><span class="ttl">좌표 안내 (튜토리얼)</span><span class="stage">S2 퍼즐0</span></div>
+    <div class="track-body">
+      <p class="say"><span class="q">"</span>세 곳을… 봐 줘… 가로… 먼저… 그다음… 세로…<span class="q">"</span></p>
+      <div class="direct">
+        <span><b>톤</b> <span class="tone-pill lvl0">L0 저전력</span></span>
+        <span><b>속도</b> 매우 느림</span>
+        <span><b>효과</b> 잡음 유지</span>
+      </div>
+      <p class="alt"><b>정체 1차 힌트(별도 트랙 T02b):</b> "가로가… 먼저야…"</p>
+    </div>
+  </div>
+
+  <!-- T03 -->
+  <div class="track t-eye">
+    <div class="track-head"><span class="id">T03</span><span class="ttl">눈: 뒤집힌 시야 안내</span><span class="stage">S3 퍼즐1</span></div>
+    <div class="track-body">
+      <p class="say"><span class="q">"</span>내 눈에… 세상이… 거꾸로 보여… 거울처럼… 뒤집혔어… 바로잡아… 줘…<span class="q">"</span></p>
+      <div class="direct">
+        <span><b>톤</b> <span class="tone-pill lvl0">L0 저전력</span></span>
+        <span><b>속도</b> 느림</span>
+        <span><b>효과</b> 잡음 유지</span>
+      </div>
+      <p class="alt"><b>정체 1차(T03b):</b> "먼저… 뒤집고… 그다음… 돌려…"</p>
+    </div>
+  </div>
+
+  <!-- T04 -->
+  <div class="track t-eye">
+    <div class="track-head"><span class="id">T04</span><span class="ttl">눈 복구 성공</span><span class="stage">S3 성공</span></div>
+    <div class="track-body">
+      <p class="say"><span class="q">"</span>보여… 이제… 너희가 보여! 고마워. 다음은… 길을 찾아야 해.<span class="q">"</span></p>
+      <div class="direct">
+        <span><b>톤</b> <span class="tone-pill lvl1">L1 눈복구</span></span>
+        <span><b>속도</b> 느림→조금 또렷</span>
+        <span><b>효과</b> 노이즈 약화</span>
+        <span><b>감정</b> 안도·반가움</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- T05 -->
+  <div class="track t-brain">
+    <div class="track-head"><span class="id">T05</span><span class="ttl">뇌: 길찾기 안내</span><span class="stage">S4 퍼즐2</span></div>
+    <div class="track-body">
+      <p class="say"><span class="q">"</span>생각이… 안 떠올라… 목표까지… 길이… 너무 많아… 어떤 게… 가장 빠른… 길이지?<span class="q">"</span></p>
+      <div class="direct">
+        <span><b>톤</b> <span class="tone-pill lvl1">L1 눈복구</span></span>
+        <span><b>속도</b> 느림</span>
+        <span><b>효과</b> 약한 노이즈</span>
+      </div>
+      <p class="alt"><b>정체 1차(T05b):</b> "하나씩… 가지를 쳐서… 세어 봐…"</p>
+    </div>
+  </div>
+
+  <!-- T06 -->
+  <div class="track t-brain">
+    <div class="track-head"><span class="id">T06</span><span class="ttl">뇌 복구 성공</span><span class="stage">S4 성공</span></div>
+    <div class="track-body">
+      <p class="say"><span class="q">"</span>생각이 돌아왔어! 와, 너희 진짜 똑똑하다. 이제 — 내 몸을 움직일 차례야. 로보독 설명서를 받아.<span class="q">"</span></p>
+      <div class="direct">
+        <span><b>톤</b> <span class="tone-pill lvl2">L2 뇌복구</span></span>
+        <span><b>속도</b> 보통(또렷)</span>
+        <span><b>효과</b> 노이즈 제거</span>
+        <span><b>감정</b> 통쾌·장난기</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- T07 -->
+  <div class="track t-body">
+    <div class="track-head"><span class="id">T07</span><span class="ttl">몸: 보폭 보정 안내</span><span class="stage">S5 퍼즐3</span></div>
+    <div class="track-body">
+      <p class="say"><span class="q">"</span>내… 한 걸음이… 몇일까… 먼저… 재 줘… 그다음… 목표까지… 몇 걸음인지…<span class="q">"</span></p>
+      <div class="direct">
+        <span><b>톤</b> <span class="tone-pill lvl2">L2 뇌복구</span></span>
+        <span><b>속도</b> 보통</span>
+        <span><b>효과</b> 맑은 톤</span>
+      </div>
+      <p class="alt"><b>정체 1차(T07b):</b> "거리는… 보폭… 곱하기… 걸음 수…"</p>
+    </div>
+  </div>
+
+  <!-- T08 -->
+  <div class="track t-body">
+    <div class="track-head"><span class="id">T08</span><span class="ttl">몸 복구 성공</span><span class="stage">S5 성공</span></div>
+    <div class="track-body">
+      <p class="say"><span class="q">"</span>움직였어! 거의 다 왔어… 마지막 코드만 모으면, 내가 깨어나!<span class="q">"</span></p>
+      <div class="direct">
+        <span><b>톤</b> <span class="tone-pill lvl3">L3 몸복구</span></span>
+        <span><b>속도</b> 약간 빠름</span>
+        <span><b>효과</b> 맑고 밝게</span>
+        <span><b>감정</b> 들뜬 기대</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- T09 -->
+  <div class="track t-fin">
+    <div class="track-head"><span class="id">T09</span><span class="ttl">통합 요청 (최종)</span><span class="stage">S6 재기동</span></div>
+    <div class="track-body">
+      <p class="say"><span class="q">"</span>눈도… 뇌도… 몸도… 살아났어. 이제 하나로 합쳐 줘. 너희가 쓴 수학이… 곧 나의 전부였어.<span class="q">"</span></p>
+      <div class="direct">
+        <span><b>톤</b> <span class="tone-pill lvl3">L3 몸복구</span></span>
+        <span><b>속도</b> 보통, 벅참</span>
+        <span><b>효과</b> 맑은 톤</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- T10 -->
+  <div class="track t-fin">
+    <div class="track-head"><span class="id">T10</span><span class="ttl">재기동 완료 (엔딩)</span><span class="stage">S6 성공</span></div>
+    <div class="track-body">
+      <p class="say"><span class="q">"</span>재기동… 완료! 또렷하게 보이고, 생각나고, 움직여. 너희의 수학이… 나를 살렸어. 고마워, 복구팀.<span class="q">"</span></p>
+      <div class="direct">
+        <span><b>톤</b> <span class="tone-pill lvl4">L4 재기동</span></span>
+        <span><b>속도</b> 경쾌</span>
+        <span><b>효과</b> 밝은 부팅 사운드</span>
+        <span><b>감정</b> 따뜻한 감사·환희</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot">
+    검증 범위 — 실전 대본 v0.2의 아라 대사를 녹음용으로 재구성한 것이다(콘텐츠 인스턴스 / 제3층).
+    대사 표현은 현장 톤에 맞춰 조정 가능하며, 숫자·코드가 회차마다 바뀌는 경우(회차별 변형판) 해당 트랙도 함께 재녹음/재생성해야 한다.
+    'b' 접미 트랙(정체 힌트)은 선택 사항이다.
+  </p>
+
+</div>
+</body>
+</html>

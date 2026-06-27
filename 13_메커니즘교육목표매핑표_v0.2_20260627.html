@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI를 깨워라 · 메커니즘↔교육목표 매핑표</title>
+<style>
+  :root{
+    --ink:#16261d;--moss:#2f6b4f;--moss-dk:#1f4a37;--gold:#b08a3e;
+    --parch:#f4efe2;--parch-dk:#e7ddc6;--line:#c9bd9f;--danger:#9a4a2f;
+    --eye:#3a6ea5;--brain:#7a5aa6;--body:#b06a3a;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:var(--ink);background:#cdbf9d;margin:0;padding:8mm;}
+  .page{width:210mm;min-height:297mm;margin:0 auto 8mm;background:#fff;padding:14mm 15mm;}
+  .header{background:radial-gradient(circle at 50% 25%, rgba(176,138,62,.14), transparent 60%),var(--moss-dk);
+    color:var(--parch);border-radius:5px;padding:8mm;text-align:center;margin-bottom:7mm;}
+  .header .eyebrow{font-size:9.5pt;letter-spacing:.22em;color:var(--gold);font-weight:700;}
+  .header h1{font-size:21pt;color:#fff;margin:2mm 0 1mm;}
+  .header p{font-size:10pt;color:var(--parch-dk);margin:0;}
+  h2{font-size:14pt;color:var(--moss-dk);margin:6mm 0 3mm;border-left:4px solid var(--gold);padding-left:3mm;}
+  p{font-size:10.5pt;line-height:1.65;}
+  .lead{font-size:10.5pt;color:#5a503d;background:var(--parch-dk);border-left:4px solid var(--gold);
+    padding:4mm 5mm;border-radius:3px;line-height:1.65;}
+  table{width:100%;border-collapse:collapse;font-size:9.3pt;margin:2mm 0 5mm;}
+  th,td{border:1px solid var(--line);padding:2.6mm 3mm;text-align:left;vertical-align:top;}
+  th{background:var(--parch-dk);color:var(--moss-dk);font-weight:700;}
+  .zone-cell{color:#fff;font-weight:700;text-align:center;white-space:nowrap;}
+  .z-tut{background:var(--moss);}.z-eye{background:var(--eye);}.z-brain{background:var(--brain);}.z-body{background:var(--body);}
+  .mech{display:inline-block;font-size:8.3pt;background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:.4mm 2.5mm;color:#5a503d;font-weight:600;}
+  .foot{margin-top:8mm;font-size:8.3pt;color:#7a6e54;border-top:1px solid var(--line);padding-top:3mm;line-height:1.5;}
+  @media print{body{background:#fff;padding:0;}.page{margin:0;}@page{size:A4;margin:13mm;}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <p class="eyebrow">MECHANISM ↔ LEARNING GOAL MAP</p>
+    <h1>메커니즘 ↔ 교육목표 매핑표</h1>
+    <p>AI를 깨워라 — 중1~2 골든 샘플 v0.2</p>
+  </div>
+
+  <p class="lead">각 퍼즐은 '재미있는 문제'이기 전에 <b>교육과정 성취기준</b>을 겨냥한다. 이 표는 퍼즐의 순수 메커니즘(무엇을 하는가)을 수학 개념·사고 양식·실세계 연결과 짝지어, '이 게임이 무엇을 가르치는지'를 명시한다. 교사가 수업 연계·평가 근거로 활용할 수 있다.</p>
+
+  <h2>① 핵심 매핑</h2>
+  <table>
+    <tr>
+      <th style="width:18mm;">구역</th>
+      <th style="width:30mm;">퍼즐 메커니즘</th>
+      <th>관련 수학 개념 (중1~2)</th>
+      <th>핵심 사고 양식</th>
+    </tr>
+    <tr>
+      <td class="zone-cell z-tut">퍼즐0</td>
+      <td><span class="mech">좌표 읽기</span></td>
+      <td>순서쌍, 좌표평면 위의 점</td>
+      <td>표현·약속의 이해 (수학적 의사소통)</td>
+    </tr>
+    <tr>
+      <td class="zone-cell z-eye">눈</td>
+      <td><span class="mech">대칭·회전 변환</span> <span class="mech">좌표 복원</span></td>
+      <td>도형의 대칭, 평면도형의 이동(회전), 좌표</td>
+      <td>공간 추론, 변환 불변성 인식</td>
+    </tr>
+    <tr>
+      <td class="zone-cell z-brain">뇌</td>
+      <td><span class="mech">경우의 수</span> <span class="mech">최단 경로</span></td>
+      <td>경우의 수, 수형도, 비교·최적화</td>
+      <td>체계적 열거, 논리적 비교, 최적화 사고</td>
+    </tr>
+    <tr>
+      <td class="zone-cell z-body">몸</td>
+      <td><span class="mech">비례 상수</span> <span class="mech">파라미터 계산</span></td>
+      <td>정비례, 일차함수(거리=보폭×걸음수)</td>
+      <td>관계의 정량화, 모델링, 측정·검증</td>
+    </tr>
+  </table>
+
+  <h2>② 성취기준 연계 (교사용)</h2>
+  <p>아래는 게임이 겨냥하는 학습 목표를 성취기준 형태로 풀어 쓴 것이다(학교·교과서 진도에 맞춰 운영자가 조정).</p>
+  <table>
+    <tr><th style="width:18mm;">구역</th><th>학습 목표 (이 활동을 통해 학생은…)</th><th style="width:30mm;">평가 연결</th></tr>
+    <tr><td class="zone-cell z-tut">퍼즐0</td><td>좌표평면에서 순서쌍으로 점의 위치를 정확히 읽고 표현할 수 있다.</td><td>워크시트·관찰</td></tr>
+    <tr><td class="zone-cell z-eye">눈</td><td>도형의 대칭과 회전을 수행하고, 변환 후에도 좌표 관계를 파악할 수 있다.</td><td>코드 산출 정확도</td></tr>
+    <tr><td class="zone-cell z-brain">뇌</td><td>가능한 경우를 빠짐없이·중복 없이 열거하고, 조건에 맞는 최적해를 선택할 수 있다.</td><td>수형도 워크시트</td></tr>
+    <tr><td class="zone-cell z-body">몸</td><td>두 양의 비례 관계를 식으로 나타내고, 이를 이용해 미지의 값을 구할 수 있다.</td><td>보폭 워크시트</td></tr>
+  </table>
+
+  <h2>③ 실세계·진로 연결 (디브리핑 회수)</h2>
+  <table>
+    <tr><th style="width:18mm;">구역</th><th>오늘 배운 수학</th><th>실제 기술에서</th></tr>
+    <tr><td class="zone-cell z-eye">눈</td><td>좌표·변환</td><td>컴퓨터 비전 — 카메라 영상을 좌표 데이터로 변환</td></tr>
+    <tr><td class="zone-cell z-brain">뇌</td><td>경우의 수·최단경로</td><td>내비게이션·검색엔진의 경로 최적화 알고리즘</td></tr>
+    <tr><td class="zone-cell z-body">몸</td><td>정비례·함수</td><td>로봇·자율주행의 모션 제어(거리=속력×시간)</td></tr>
+  </table>
+
+  <h2>④ 온톨로지 관점 — 이 표의 역할</h2>
+  <p>이 매핑표는 3층 구조에서 <b>도메인 어댑터(제2층)의 '개념-메커니즘 매핑'</b>이 이 게임에 구체화된 모습이다. 같은 메커니즘(예: 조건부 분류·최적화)을 다른 교과로 옮길 때, 이 표의 '메커니즘' 열은 보존하고 '수학 개념' 열만 교체하면 된다. 예: 뇌의 '최단 경로'를 과학으로 옮기면 '최소 에너지 경로', 사회로 옮기면 '최적 의사결정'이 된다.</p>
+
+  <p class="foot">검증 범위 — 설계서 v0.2와 KF-ADAPT-MATH 매핑 원리에 근거한다. 구체 성취기준 번호는 학교 교육과정·교과서에 맞춰 운영자가 대조·확정해야 한다(미확정 — 학교별 상이).</p>
+</div>
+</body>
+</html>

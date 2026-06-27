@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI를 깨워라 · 실전 대본</title>
+<style>
+  :root{
+    --ink:#16261d;--moss:#2f6b4f;--moss-dk:#1f4a37;--gold:#b08a3e;
+    --parch:#f4efe2;--parch-dk:#e7ddc6;--line:#c9bd9f;--danger:#9a4a2f;
+    --eye:#3a6ea5;--brain:#7a5aa6;--body:#b06a3a;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:var(--ink);background:#cdbf9d;margin:0;padding:8mm;}
+  .confid{position:sticky;top:0;text-align:center;font-size:8pt;letter-spacing:.28em;
+    color:#fff;background:var(--moss-dk);padding:1.5mm;border-radius:3px;margin-bottom:6mm;z-index:5;}
+  .page{width:210mm;min-height:297mm;margin:0 auto 8mm;background:#fff;padding:14mm 15mm;}
+
+  .cover{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    background:radial-gradient(circle at 50% 28%, rgba(176,138,62,.16), transparent 55%),var(--moss-dk);
+    color:var(--parch);min-height:255mm;border-radius:4px;}
+  .cover .sigil{font-size:42pt;color:var(--gold);}
+  .cover .eyebrow{font-size:10.5pt;letter-spacing:.24em;color:var(--gold);font-weight:700;margin:3mm 0;}
+  .cover h1{font-size:28pt;color:#fff;margin:0 0 2mm;}
+  .cover .en{font-size:11.5pt;font-style:italic;color:var(--parch-dk);}
+  .cover .how{margin-top:11mm;font-size:10pt;color:var(--parch-dk);line-height:1.9;max-width:140mm;}
+  .cover .legend{margin-top:9mm;display:flex;gap:5mm;font-size:9.5pt;color:#fff;}
+  .cover .legend span{display:flex;align-items:center;gap:2mm;}
+  .dot{width:4mm;height:4mm;border-radius:50%;display:inline-block;}
+
+  .eyebrow{font-size:9pt;letter-spacing:.2em;color:var(--gold);font-weight:700;}
+  h1.sec{font-size:19pt;color:var(--moss-dk);margin:0 0 1mm;}
+  .sec-rule{height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:3mm 0 5mm;border:0;}
+
+  .scene{border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:7mm;break-inside:avoid;}
+  .scene-head{padding:3.5mm 5mm;color:#fff;display:flex;align-items:center;gap:3mm;}
+  .scene-head .no{font-size:9pt;background:rgba(255,255,255,.22);padding:.6mm 3mm;border-radius:12px;font-weight:700;}
+  .scene-head h2{font-size:13pt;margin:0;flex:1;}
+  .scene-head .time{font-size:9pt;opacity:.9;}
+  .s-intro .scene-head{background:var(--moss-dk);}
+  .s-tut .scene-head{background:var(--moss);}
+  .s-eye .scene-head{background:var(--eye);}
+  .s-brain .scene-head{background:var(--brain);}
+  .s-body .scene-head{background:var(--body);}
+  .s-fin .scene-head{background:var(--gold);}
+  .s-deb .scene-head{background:#5a6e60;}
+  .scene-body{padding:5mm 5mm 4mm;background:var(--parch);}
+
+  .cue{font-size:9pt;color:#7a6e54;font-style:italic;margin:0 0 3mm;
+    border-left:3px solid var(--line);padding-left:3mm;}
+  .line{margin:0 0 3mm;padding-left:0;}
+  .speaker{font-size:8.8pt;font-weight:700;letter-spacing:.05em;display:inline-block;
+    padding:.5mm 3mm;border-radius:10px;margin-bottom:1.5mm;}
+  .sp-op{background:var(--moss-dk);color:#fff;}
+  .sp-ara{background:var(--gold);color:#fff;}
+  .text{font-size:10.5pt;line-height:1.65;margin:0;}
+  .text.ara{font-style:italic;color:var(--moss-dk);}
+
+  .branch{margin-top:3mm;border-top:1px dashed var(--line);padding-top:3mm;}
+  .branch .bt{font-size:8.5pt;letter-spacing:.12em;font-weight:700;text-transform:uppercase;margin-bottom:2mm;display:flex;align-items:center;gap:1.5mm;}
+  .branch.success .bt{color:var(--moss);}
+  .branch.success .bt::before{content:"✓";}
+  .branch.stuck .bt{color:var(--danger);}
+  .branch.stuck .bt::before{content:"⚠";}
+  .branch .text{font-size:10pt;}
+  .mini{font-size:9pt;color:#7a6e54;margin-top:1mm;}
+
+  table{width:100%;border-collapse:collapse;margin:2mm 0;font-size:9.8pt;}
+  th,td{border:1px solid var(--line);padding:2.5mm 3mm;text-align:left;vertical-align:top;}
+  th{background:var(--parch-dk);color:var(--moss-dk);font-weight:700;}
+
+  .foot{margin-top:9mm;font-size:8.3pt;color:#7a6e54;border-top:1px solid var(--line);padding-top:3mm;line-height:1.5;}
+
+  @media print{body{background:#fff;padding:0;}.page{margin:0;}.confid{position:static;}@page{size:A4;margin:13mm;}}
+</style>
+</head>
+<body>
+<div class="confid">운영자 진행 대본 · 굵은 부분은 소리 내어 읽기 · 기울임은 아라 음성</div>
+
+<!-- 표지 -->
+<div class="page cover">
+  <div class="sigil">◬</div>
+  <p class="eyebrow">PERFORMANCE SCRIPT</p>
+  <h1>AI를 깨워라 — 실전 대본</h1>
+  <p class="en">From Blackout to Reboot — A 60-Minute Script</p>
+  <p class="how">운영자가 그대로 읽거나 음성 녹음의 대본으로 사용합니다.<br>
+    [큐]는 연출 지시, <b>운영자</b> 박스는 진행자가 읽는 말,<br>
+    <i>아라</i> 박스는 AI 음성(클립 또는 운영자 대독)입니다.<br>
+    각 장면 끝에는 <b>성공 분기</b>와 <b>정체 분기</b>가 함께 있습니다.</p>
+  <div class="legend">
+    <span><span class="dot" style="background:#1f4a37;"></span>운영자</span>
+    <span><span class="dot" style="background:#b08a3e;"></span>아라(AI)</span>
+  </div>
+</div>
+
+<!-- 본문 -->
+<div class="page">
+  <p class="eyebrow">SCRIPT</p>
+  <h1 class="sec">장면별 대본</h1>
+  <hr class="sec-rule">
+
+  <!-- S1 도입 -->
+  <div class="scene s-intro">
+    <div class="scene-head"><span class="no">S1</span><h2>도입 — 정전, 그리고 호출</h2><span class="time">약 10분</span></div>
+    <div class="scene-body">
+      <p class="cue">[큐] 조명 암전 → 비상등만. 잡음 효과음. 배터리 표시 100% 점등 시작.</p>
+      <div class="line"><span class="speaker sp-op">운영자</span>
+        <p class="text"><b>"여러분은 우리 학교 안, 평소엔 아무도 들어올 수 없는 비밀 AI 연구실에 긴급 호출됐습니다. 방금 정전이 났고 — 우리의 인공지능 '아라'가 잠들어 버렸어요. 눈도, 머리도, 몸도 멈췄습니다. 백업 전력은 단 60분. 아라를 깨울 수 있는 건 연구원이 아니라, 수학을 아는 여러분뿐입니다."</b></p>
+      </div>
+      <p class="cue">[큐] 아라 음성 — 끊기고 느리게, 잡음 섞어서.</p>
+      <div class="line"><span class="speaker sp-ara">아라</span>
+        <p class="text ara">"…도와… 줘… 나는… 지금… 좌표로만… 말할 수 있어… 부탁이야…"</p>
+      </div>
+      <div class="line"><span class="speaker sp-op">운영자</span>
+        <p class="text"><b>"들었죠? 아라는 지금 좌표로만 말할 수 있어요. 그러니 우리도 좌표를 읽을 줄 알아야 아라와 대화할 수 있습니다. 먼저 그 법부터 배웁시다. 시간은… 지금부터 흐릅니다."</b></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2 튜토리얼 -->
+  <div class="scene s-tut">
+    <div class="scene-head"><span class="no">S2</span><h2>퍼즐 0 — 좌표로 말 걸기</h2><span class="time">약 4분</span></div>
+    <div class="scene-body">
+      <p class="cue">[큐] 아라가 좌표 3개를 띄엄띄엄 호출. 학생은 격자에서 위치를 찾는다.</p>
+      <div class="line"><span class="speaker sp-ara">아라</span>
+        <p class="text ara">"세 곳을… 봐 줘… 가로… 먼저… 그다음… 세로…"</p>
+      </div>
+      <div class="branch success">
+        <div class="bt">성공 시</div>
+        <p class="text">세 카드를 모아 상자가 열리면 — <b>운영자: "좌표는 이제 우리 팀의 공용 언어예요. 아라의 첫 번째 문, 열렸습니다."</b></p>
+      </div>
+      <div class="branch stuck">
+        <div class="bt">정체 시 (5분)</div>
+        <p class="text"><i>아라(1차 신호): "가로가… 먼저야…"</i> → 그래도 막히면 <b>운영자: "(3,2)는 오른쪽 3칸, 위로 2칸이에요. 같은 방법으로 나머지를 찾아볼까요?"</b></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3 눈 -->
+  <div class="scene s-eye">
+    <div class="scene-head"><span class="no">S3</span><h2>퍼즐 1 — 눈: 뒤집힌 시야</h2><span class="time">약 8분</span></div>
+    <div class="scene-body">
+      <p class="cue">[큐] 1구역 진입. 스페이스퍼즐 도형이 거울상+회전 상태로 제시됨.</p>
+      <div class="line"><span class="speaker sp-ara">아라</span>
+        <p class="text ara">"내 눈에… 세상이… 거꾸로 보여… 거울처럼… 뒤집혔어… 바로잡아… 줘…"</p>
+      </div>
+      <div class="line"><span class="speaker sp-op">운영자</span>
+        <p class="text"><b>"아라의 시각 센서가 뒤집히고 돌아가 있어요. 거울로 뒤집고, 보드가 알려주는 각도만큼 돌려서 — 원래 모습을 되찾아 주세요. 그 꼭짓점 좌표가 아라의 '눈 복원 코드'입니다."</b></p>
+      </div>
+      <div class="branch success">
+        <div class="bt">성공 시 (코드 4 2 5 입력)</div>
+        <p class="text">[큐] 1구역 조명 점등. 아라 음질이 또렷해진다.<br>
+        <i>아라: "보여… 이제… 너희가 보여! 고마워. 다음은… 길을 찾아야 해."</i></p>
+      </div>
+      <div class="branch stuck">
+        <div class="bt">정체 시</div>
+        <p class="text"><i>아라(신호): "먼저… 뒤집고… 그다음… 돌려…"</i> → 최후엔 <b>운영자: "좌우로 뒤집은 다음 90도 시계방향으로 돌려보세요. 그 상태의 좌표를 순서대로 읽으면 됩니다."</b></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4 뇌 -->
+  <div class="scene s-brain">
+    <div class="scene-head"><span class="no">S4</span><h2>퍼즐 2 — 뇌: 최선의 한 수</h2><span class="time">약 10분</span></div>
+    <div class="scene-body">
+      <p class="cue">[큐] 2구역 진입. 경로 보드 제시. 함정 경로가 짧아 보이도록 배치.</p>
+      <div class="line"><span class="speaker sp-ara">아라</span>
+        <p class="text ara">"생각이… 안 떠올라… 목표까지… 길이… 너무 많아… 어떤 게… 가장 빠른… 길이지?"</p>
+      </div>
+      <div class="line"><span class="speaker sp-op">운영자</span>
+        <p class="text"><b>"아라의 뇌가 길을 못 찾고 있어요. 갈 수 있는 길을 빠짐없이, 겹치지 않게 적어보세요. 수형도로 정리하면 보일 거예요. 그리고 거리를 더해서 — 진짜 가장 짧은 길을 골라주세요. 눈으로 짧아 보이는 게 함정일 수 있어요."</b></p>
+      </div>
+      <div class="branch success">
+        <div class="bt">성공 시 (코드 1-3-6 제출)</div>
+        <p class="text">[큐] 효과음 + 2구역 점등. 아라가 빨라지고 농담도 한마디.<br>
+        <i>아라: "생각이 돌아왔어! 와, 너희 진짜 똑똑하다. 이제 — 내 몸을 움직일 차례야. 로보독 설명서를 받아."</i></p>
+      </div>
+      <div class="branch stuck">
+        <div class="bt">정체 시</div>
+        <p class="text"><i>아라(신호): "하나씩… 가지를 쳐서… 세어 봐…"</i> → 최후엔 <b>운영자: "경로는 모두 4가지예요. 각 거리를 더해 가장 작은 값을 찾으세요. 같은 값이 나오면 '꼭 지나야 하는 점'이 있는지 보세요."</b></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- S5 몸 -->
+  <div class="scene s-body">
+    <div class="scene-head"><span class="no">S5</span><h2>퍼즐 3 — 몸: 정확히 걷게 하라</h2><span class="time">약 9분</span></div>
+    <div class="scene-body">
+      <p class="cue">[큐] 3구역 진입. 로보독·보행 트랙. 안전선·비상정지 버튼 위치 안내 먼저.</p>
+      <div class="line"><span class="speaker sp-op">운영자</span>
+        <p class="text"><b>"이제 아라의 몸, 로보독을 깨웁니다. 먼저 안전 — 트랙 양옆으로 물러서고, 비상정지 버튼은 여기 있어요. 로보독이 보정값을 잃어서 한 걸음이 어긋나 있어요. 수학으로 정확히 맞춰줘야 목표에 도착합니다."</b></p>
+      </div>
+      <div class="line"><span class="speaker sp-ara">아라</span>
+        <p class="text ara">"내… 한 걸음이… 몇일까… 먼저… 재 줘… 그다음… 목표까지… 몇 걸음인지…"</p>
+      </div>
+      <div class="branch success">
+        <div class="bt">성공 시 (6걸음 입력 → 목표 타일 정지)</div>
+        <p class="text">[큐] 로보독이 정확히 멈춘다(물리적 클라이맥스 — 환호 유도). 타일 아래 최종 코드 조각 노출.<br>
+        <i>아라: "움직였어! 거의 다 왔어… 마지막 코드만 모으면, 내가 깨어나!"</i></p>
+      </div>
+      <div class="branch stuck">
+        <div class="bt">정체 시</div>
+        <p class="text"><i>아라(신호): "거리는… 보폭… 곱하기… 걸음 수…"</i> → 최후엔 <b>운영자: "한 걸음이 15cm이고 목표가 90cm면 6걸음이에요. 같은 방법으로 값을 정해 입력하세요. 지정된 좌표 타일만 진짜 목표예요."</b></p>
+        <p class="mini">※ 로보독 오작동 시: 운영자가 수동 시연하고, 학생 계산값이 맞으면 통과시킨다(게임 멈춤 방지).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- S6 재기동 -->
+  <div class="scene s-fin">
+    <div class="scene-head"><span class="no">S6</span><h2>최종 — 아라 재기동</h2><span class="time">약 5분</span></div>
+    <div class="scene-body">
+      <p class="cue">[큐] 세 코드(눈 4 2 5 · 뇌 1-3-6 · 몸 6) 통합. 재기동 패널 입력.</p>
+      <div class="line"><span class="speaker sp-ara">아라</span>
+        <p class="text ara">"눈도… 뇌도… 몸도… 살아났어. 이제 하나로 합쳐 줘. 너희가 쓴 수학이… 곧 나의 전부였어."</p>
+      </div>
+      <div class="line"><span class="speaker sp-op">운영자</span>
+        <p class="text"><b>"세 개의 코드를 순서대로 입력하세요. 눈, 뇌, 몸 — 아라의 모든 것을 하나로."</b></p>
+      </div>
+      <div class="branch success">
+        <div class="bt">성공 시 (통합 코드 입력)</div>
+        <p class="text">[큐] 부팅 연출 영상 + 전체 조명 점등. 아라 완전 각성. 출구 자동 해제.<br>
+        <i>아라: "재기동… 완료! 또렷하게 보이고, 생각나고, 움직여. 너희의 수학이… 나를 살렸어. 고마워, 복구팀."</i></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 디브리핑 -->
+<div class="page">
+  <div class="scene s-deb">
+    <div class="scene-head"><span class="no">S7</span><h2>디브리핑 — 너희가 만든 건 AI였다</h2><span class="time">약 10분</span></div>
+    <div class="scene-body">
+      <div class="line"><span class="speaker sp-op">운영자</span>
+        <p class="text"><b>"여러분, 방금 아라를 깨운 게 사실은 무엇이었는지 알려줄게요. 1구역에서 한 일은 — AI가 카메라 영상을 좌표로 바꾸는 '컴퓨터 비전'이에요. 2구역은 내비게이션이 최단 경로를 찾는 원리, 3구역은 로봇과 자율주행차가 '거리=속력×시간'으로 움직이는 방식이고요. 즉 여러분은 오늘 — 진짜 AI의 눈과 뇌와 몸을, 수학으로 직접 만든 겁니다."</b></p>
+      </div>
+      <p class="cue">[큐] 성찰 질문 — 팀이 돌아가며 답하게 한다.</p>
+      <table>
+        <tr><th style="width:50mm;">질문</th><th>이끌어낼 것</th></tr>
+        <tr><td>가장 어려웠던 구역과 그 이유는?</td><td>메타인지 — 자기 사고 과정 돌아보기</td></tr>
+        <tr><td>세 구역의 수학은 어떻게 연결됐나요?</td><td>좌표·최적화·비례의 통합적 이해</td></tr>
+        <tr><td>오늘 쓴 수학이 실제 어디에 쓰일까요?</td><td>수학–세계 연결, 주제 의식 회수</td></tr>
+        <tr><td>막혔을 때 무엇이 도움이 됐나요?</td><td>협력·끈기의 가치 인식</td></tr>
+      </table>
+      <div class="line" style="margin-top:3mm;"><span class="speaker sp-op">운영자</span>
+        <p class="text"><b>"실패한 시도도 전부 '발견'이었어요. 막힌 길을 알아낸 것도 정보니까요. 오늘 여러분이 보여준 건 정답을 아는 능력이 아니라 — 함께 길을 찾아내는 능력이었습니다. 복구팀, 수고했어요."</b></p>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot">
+    검증 범위 — 설계서 v0.1 서사·정답값(예시값)에 근거한 콘텐츠 인스턴스(제3층) 대본이다.
+    대사 표현·연출 큐는 현장 톤과 학생 반응에 맞춰 운영자가 자유롭게 조정할 수 있다(현장 판단 우선).
+    음성 클립·영상·조명·효과음 등 물리 연출 제작은 후속 확정 항목이다.
+  </p>
+</div>
+
+
+<!-- ===== 수정 이력 (v0.2) ===== -->
+<div style="max-width:200mm;margin:6mm auto 0;padding:5mm 6mm;background:#f4efe2;border:1px solid #c9bd9f;border-radius:5px;font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;page-break-inside:avoid;">
+  <div style="font-size:8.5pt;letter-spacing:.16em;color:#b08a3e;font-weight:700;text-transform:uppercase;margin-bottom:3mm;">◆ 문서 수정 이력 · Version History</div>
+  <table style="width:100%;border-collapse:collapse;font-size:9.3pt;color:#16261d;">
+    <tr style="background:#e7ddc6;">
+      <th style="border:1px solid #c9bd9f;padding:2mm 3mm;text-align:left;width:18mm;">버전</th>
+      <th style="border:1px solid #c9bd9f;padding:2mm 3mm;text-align:left;width:26mm;">날짜</th>
+      <th style="border:1px solid #c9bd9f;padding:2mm 3mm;text-align:left;">변경 내용</th>
+    </tr>
+    <tr>
+      <td style="border:1px solid #c9bd9f;padding:2mm 3mm;font-weight:700;color:#2f6b4f;">v0.2 <span style="font-size:7.5pt;background:#2f6b4f;color:#fff;padding:.3mm 2mm;border-radius:8px;">현재</span></td>
+      <td style="border:1px solid #c9bd9f;padding:2mm 3mm;">2026-06-27</td>
+      <td style="border:1px solid #c9bd9f;padding:2mm 3mm;">특정 기관명·고유명 제거 → 일반 표현("우리 학교") 으로 교체. 어느 학교에서나 사용 가능하도록 일반화.</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #c9bd9f;padding:2mm 3mm;color:#7a6e54;">v0.1</td>
+      <td style="border:1px solid #c9bd9f;padding:2mm 3mm;color:#7a6e54;">2026-06-27</td>
+      <td style="border:1px solid #c9bd9f;padding:2mm 3mm;color:#7a6e54;">초판. 골든샘플 설계서 v0.1 기반 운영 키트로 작성.</td>
+    </tr>
+  </table>
+</div>
+
+</body>
+</html>

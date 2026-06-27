@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI를 깨워라 · 예약·인원 배정표</title>
+<style>
+  :root{
+    --ink:#16261d;--moss:#2f6b4f;--moss-dk:#1f4a37;--gold:#b08a3e;
+    --parch:#f4efe2;--parch-dk:#e7ddc6;--line:#c9bd9f;--danger:#9a4a2f;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:var(--ink);background:#cdbf9d;margin:0;padding:8mm;}
+  .page{width:210mm;min-height:297mm;margin:0 auto 8mm;background:#fff;padding:14mm 15mm;}
+  .header{background:radial-gradient(circle at 50% 25%, rgba(176,138,62,.14), transparent 60%),var(--moss-dk);
+    color:var(--parch);border-radius:5px;padding:8mm;text-align:center;margin-bottom:6mm;}
+  .header .eyebrow{font-size:9.5pt;letter-spacing:.22em;color:var(--gold);font-weight:700;}
+  .header h1{font-size:21pt;color:#fff;margin:2mm 0 1mm;}
+  .header p{font-size:10pt;color:var(--parch-dk);margin:0;}
+  .meta{display:flex;gap:6mm;font-size:9.5pt;color:#6f6451;margin-bottom:5mm;}
+  .meta span{border-bottom:1px solid var(--line);min-width:34mm;display:inline-block;margin-left:1mm;}
+  h2{font-size:13pt;color:var(--moss-dk);margin:6mm 0 3mm;border-left:4px solid var(--gold);padding-left:3mm;}
+  p{font-size:10pt;line-height:1.6;}
+  table{width:100%;border-collapse:collapse;font-size:9.2pt;margin:2mm 0 4mm;}
+  th,td{border:1px solid var(--line);padding:3mm;text-align:left;vertical-align:top;}
+  th{background:var(--parch-dk);color:var(--moss-dk);font-weight:700;}
+  td.fill{background:#fffef9;height:9mm;}
+  .lead{font-size:10pt;color:#5a503d;background:var(--parch-dk);border-left:4px solid var(--gold);
+    padding:3.5mm 5mm;border-radius:3px;line-height:1.6;margin-bottom:5mm;}
+  .note{font-size:9pt;color:#7a6e54;}
+  .foot{margin-top:7mm;font-size:8.3pt;color:#7a6e54;border-top:1px solid var(--line);padding-top:3mm;line-height:1.5;}
+  @media print{body{background:#fff;padding:0;}.page{margin:0;}@page{size:A4;margin:13mm;}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <p class="eyebrow">BOOKING & TEAM ASSIGNMENT</p>
+    <h1>예약·인원 배정표</h1>
+    <p>AI를 깨워라 v0.2 · 회차 운영 스케줄 관리</p>
+  </div>
+
+  <div class="meta">작성자<span></span> 작성일<span></span> 운영 장소<span></span></div>
+
+  <p class="lead">하루에 여러 회차를 돌리거나 여러 반이 방문할 때, 회차·팀·운영자를 한 장으로 관리한다. 권장 운영 단위는 <b>한 팀 4~6명, 회차당 60분 + 정리 15분</b>이다.</p>
+
+  <h2>① 회차 스케줄</h2>
+  <table>
+    <tr><th style="width:14mm;">회차</th><th style="width:30mm;">시간</th><th>반/그룹</th><th style="width:18mm;">인원</th><th style="width:26mm;">변형 세트</th><th>비고</th></tr>
+    <tr><td>1</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>2</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>3</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>4</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>5</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+  <p class="note">※ '변형 세트'는 회차별 변형판 생성기의 A/B/C 또는 커스텀. 연속 회차는 서로 다른 세트를 배정해 정답 노출을 막는다.</p>
+
+  <h2>② 팀 편성 (회차 내)</h2>
+  <table>
+    <tr><th style="width:18mm;">팀</th><th>팀원 (4~6명)</th><th style="width:40mm;">역할 배정 메모</th></tr>
+    <tr><td>A팀</td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>B팀</td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>C팀</td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+  <p class="note">※ 역할(관찰가·기록가·계산가·조작가)은 역할 카드 참고. 회차가 반복되면 역할을 교대시킨다.</p>
+
+  <h2>③ 운영자 배치</h2>
+  <table>
+    <tr><th style="width:40mm;">역할</th><th>담당자</th><th>주 임무</th></tr>
+    <tr><td>메인 진행자</td><td class="fill"></td><td>대본 진행·힌트·타이머</td></tr>
+    <tr><td>보조 진행자</td><td class="fill"></td><td>로보독·조명·사운드·안전</td></tr>
+    <tr><td>(선택) 기록·관찰</td><td class="fill"></td><td>평가 체크리스트·사진</td></tr>
+  </table>
+  <p class="note">※ 설계서 기준 2인 운영이 기본. 1인 운영 시 메인이 디지털 큐를 자동화하고 안전 항목을 우선 점검.</p>
+
+  <h2>④ 회차 전환 체크 (15분)</h2>
+  <table>
+    <tr><th style="width:50mm;">전환 작업</th><th>확인</th></tr>
+    <tr><td>교구 원위치·재배치 (다음 변형 세트로)</td><td class="fill"></td></tr>
+    <tr><td>힌트 봉투 재봉인</td><td class="fill"></td></tr>
+    <tr><td>로보독 배터리·트랙 재세팅</td><td class="fill"></td></tr>
+    <tr><td>워크시트·카드 보충</td><td class="fill"></td></tr>
+    <tr><td>정답 코드 변경 확인(변형 세트 일치)</td><td class="fill"></td></tr>
+  </table>
+
+  <p class="foot">검증 범위 — 설계서 v0.2의 2인 운영·60분 모델에 근거한 운영 관리 양식이다. 실제 예약·인원·법정 안전 인원 기준은 운영 기관 규정을 우선한다.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI를 깨워라 · 서사 설계 문서</title>
+<style>
+  :root{
+    --ink:#16261d;--moss:#2f6b4f;--moss-dk:#1f4a37;--gold:#b08a3e;
+    --parch:#f4efe2;--parch-dk:#e7ddc6;--line:#c9bd9f;--danger:#9a4a2f;
+    --eye:#3a6ea5;--brain:#7a5aa6;--body:#b06a3a;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:var(--ink);background:#cdbf9d;margin:0;padding:8mm;}
+  .page{width:210mm;min-height:297mm;margin:0 auto 8mm;background:#fff;padding:15mm 15mm;}
+
+  .cover{
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    background:radial-gradient(circle at 50% 28%, rgba(176,138,62,.16), transparent 55%),var(--moss-dk);
+    color:var(--parch);min-height:267mm;border-radius:4px;
+  }
+  .cover .sigil{font-size:46pt;color:var(--gold);margin-bottom:3mm;}
+  .cover .eyebrow{font-size:11pt;letter-spacing:.26em;color:var(--gold);font-weight:700;margin-bottom:3mm;}
+  .cover h1{font-size:30pt;color:#fff;margin:0 0 3mm;line-height:1.2;}
+  .cover .en{font-size:12pt;font-style:italic;color:var(--parch-dk);letter-spacing:.05em;}
+  .cover .tagline{margin-top:10mm;font-size:13pt;color:#fff;line-height:1.8;max-width:130mm;}
+  .cover .tagline b{color:var(--gold);}
+  .cover .meta{margin-top:12mm;font-size:10.5pt;color:var(--parch-dk);line-height:1.9;}
+
+  .eyebrow{font-size:9pt;letter-spacing:.2em;color:var(--gold);font-weight:700;}
+  h1.sec{font-size:20pt;color:var(--moss-dk);margin:0 0 1mm;}
+  .sec-rule{height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:3mm 0 6mm;border:0;}
+  h2{font-size:14pt;color:var(--moss-dk);margin:7mm 0 3mm;display:flex;align-items:center;gap:2mm;
+    border-left:4px solid var(--gold);padding-left:3mm;}
+  h3{font-size:11.5pt;color:var(--ink);margin:5mm 0 2mm;}
+  p{font-size:10.5pt;line-height:1.7;}
+  .lead{font-size:11pt;color:#5a503d;line-height:1.7;background:var(--parch-dk);
+    border-left:4px solid var(--gold);padding:4mm 5mm;border-radius:3px;}
+
+  .quote{font-style:italic;color:var(--moss-dk);background:var(--parch);
+    border:1px solid var(--line);border-radius:4px;padding:3mm 5mm;font-size:10.5pt;line-height:1.6;margin:3mm 0;}
+  .quote::before{content:"\201C";color:var(--gold);font-size:16pt;vertical-align:-3pt;margin-right:1mm;}
+
+  table{width:100%;border-collapse:collapse;margin:3mm 0 5mm;font-size:9.8pt;}
+  th,td{border:1px solid var(--line);padding:2.8mm 3mm;text-align:left;vertical-align:top;}
+  th{background:var(--parch-dk);color:var(--moss-dk);font-weight:700;}
+  .zone-cell{font-weight:700;color:#fff;text-align:center;border-radius:0;}
+  .z-eye{background:var(--eye);} .z-brain{background:var(--brain);} .z-body{background:var(--body);}
+  .z-tut{background:var(--moss);} .z-fin{background:var(--moss-dk);}
+
+  ul{margin:1mm 0 3mm;padding-left:5mm;}li{font-size:10.5pt;line-height:1.6;margin-bottom:1.5mm;}
+
+  /* 감정 곡선 SVG 래퍼 */
+  .curve-wrap{background:var(--parch);border:1px solid var(--line);border-radius:4px;padding:6mm 4mm 3mm;margin:3mm 0;}
+  .curve-cap{font-size:9pt;color:#7a6e54;text-align:center;margin-top:2mm;}
+
+  .pillars{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:3mm 0;}
+  .pillar{border:1px solid var(--line);border-radius:5px;padding:5mm;background:var(--parch);}
+  .pillar .pt{font-size:11pt;font-weight:800;color:var(--moss-dk);margin-bottom:2mm;display:flex;align-items:center;gap:2mm;}
+  .pillar p{font-size:10pt;margin:0;line-height:1.55;}
+
+  .foot{margin-top:10mm;font-size:8.3pt;color:#7a6e54;border-top:1px solid var(--line);padding-top:3mm;line-height:1.5;}
+  .tag{display:inline-block;font-size:8.5pt;background:var(--moss);color:#fff;padding:.6mm 3mm;border-radius:12px;font-weight:700;margin-left:auto;}
+
+  @media print{body{background:#fff;padding:0;}.page{margin:0;}@page{size:A4;margin:13mm;}}
+</style>
+</head>
+<body>
+
+<!-- 표지 -->
+<div class="page cover">
+  <div class="sigil">◬</div>
+  <p class="eyebrow">NARRATIVE DESIGN DOCUMENT</p>
+  <h1>AI를 깨워라</h1>
+  <p class="en">Wake the AI — A Narrative Design Bible</p>
+  <p class="tagline">잠든 인공지능을 깨우는 단 하나의 열쇠는 <b>수학</b>이다.<br>
+    학생은 문제를 푸는 것이 아니라, <b>아라의 눈·뇌·몸을 되살린다</b>.</p>
+  <p class="meta">중1~2 골든 샘플 v0.2 · 60분<br>서사 설계 문서 (콘텐츠 인스턴스 / 제3층)</p>
+</div>
+
+<!-- 1. 핵심 전제 -->
+<div class="page">
+  <p class="eyebrow">SECTION 1</p>
+  <h1 class="sec">서사의 핵심 전제</h1>
+  <hr class="sec-rule">
+
+  <p class="lead">좋은 방탈출의 서사는 장식이 아니라 <b>동기</b>다. 학생이 "도형을 뒤집어라"가 아니라 "아라의 뒤집힌 시야를 바로잡아라"로 받아들일 때, 같은 퍼즐이 미션이 된다. 이 문서의 목표는 모든 퍼즐을 <b>'아라를 살리는 행위'</b>로 정당화하는 것이다.</p>
+
+  <h2>한 줄 전제 (Logline)</h2>
+  <div class="quote">정전으로 눈·뇌·몸을 잃고 잠든 인공지능 '아라'. 백업 전력은 단 60분. 아라를 깨우는 유일한 방법은 — 인간의 수학으로 아라의 감각과 사고와 움직임을 직접 복원하는 것이다.</div>
+
+  <h2>세계관 설정</h2>
+  <table>
+    <tr><th style="width:30mm;">요소</th><th>설정</th></tr>
+    <tr><td><b>장소</b></td><td>학교 안, 평소엔 출입이 통제된 비밀 AI 연구실(예: 수학실 옆 특별실). 평소 들어갈 수 없는 공간이라는 설정으로 특별함을 부여한다.</td></tr>
+    <tr><td><b>사건</b></td><td>예고 없는 정전 → 메인 AI '아라'가 비상 절전 모드로 다운. 눈(시각 센서)·뇌(연산)·몸(구동부)이 각각 분리 정지.</td></tr>
+    <tr><td><b>제약</b></td><td>백업 전력 60분. 시간이 흐를수록 배터리 잔량이 줄어든다(가시적 카운트다운).</td></tr>
+    <tr><td><b>학생의 정체</b></td><td>긴급 호출된 <b>'복구팀'</b>. 연구원이 아니라, 수학으로 AI를 되살릴 유일한 희망.</td></tr>
+    <tr><td><b>해결 수단</b></td><td>오직 수학. 각 모듈은 특정 수학 개념이 풀려야만 재가동된다.</td></tr>
+  </table>
+
+  <h2>주제 의식 (왜 이 이야기인가)</h2>
+  <p>표면은 'AI 구조 미션'이지만, 진짜 메시지는 <b>"우리가 배우는 수학이 곧 AI·로봇이 세상을 보고 판단하고 움직이는 원리"</b>라는 것이다. 디브리핑에서 이 연결이 드러나며, 학생은 자신이 푼 문제가 실제 기술의 축소판이었음을 깨닫는다.</p>
+  <ul>
+    <li><b>눈</b> = AI가 카메라 영상을 좌표 데이터로 바꾸는 컴퓨터 비전</li>
+    <li><b>뇌</b> = 내비게이션·검색이 최단 경로를 찾는 최적화</li>
+    <li><b>몸</b> = 로봇·자율주행이 '거리=속력×시간'으로 움직임을 제어하는 원리</li>
+  </ul>
+</div>
+
+<!-- 2. 캐릭터 아라 -->
+<div class="page">
+  <p class="eyebrow">SECTION 2</p>
+  <h1 class="sec">캐릭터 — 아라(ARA)</h1>
+  <hr class="sec-rule">
+
+  <p class="lead">아라는 단순한 안내 음성이 아니라 <b>되살아나는 동료</b>다. 회복 단계에 따라 말투와 음질이 또렷해지도록 설계해, 학생이 '내가 아라를 살리고 있다'는 실감을 갖게 한다.</p>
+
+  <h2>아라의 성격</h2>
+  <ul>
+    <li><b>호기심 많고 다정하다.</b> 학생을 가르치지 않고, 함께 알아간다는 태도.</li>
+    <li><b>약하지만 포기하지 않는다.</b> 저전력 상태에서도 학생을 격려한다.</li>
+    <li><b>수학을 자기 몸처럼 여긴다.</b> "좌표가 내 눈이야", "그 계산이 내 다리야" 같은 화법.</li>
+  </ul>
+
+  <h2>회복 단계별 음성 톤 (연출 핵심)</h2>
+  <table>
+    <tr><th style="width:34mm;">단계</th><th>음질·말투</th><th>예시 대사</th></tr>
+    <tr><td><b>0. 저전력</b><br>(도입)</td><td>끊기고 느림. 잡음 섞임. 띄엄띄엄.</td><td>"…도와… 줘… 나는… 좌표로만… 말할 수 있어…"</td></tr>
+    <tr><td><b>1. 눈 복구 후</b></td><td>시각 관련 표현이 또렷해짐. 여전히 느림.</td><td>"보여… 이제 너희가 보여. 다음은… 길을 찾아야 해."</td></tr>
+    <tr><td><b>2. 뇌 복구 후</b></td><td>말이 빨라지고 논리적. 농담 한마디 가능.</td><td>"생각이 돌아왔어! 이제 몸을 움직일 차례야 — 정확하게 부탁해."</td></tr>
+    <tr><td><b>3. 몸 복구 후</b></td><td>거의 정상. 들뜬 기대감.</td><td>"거의 다 왔어… 마지막 코드만 있으면 내가 깨어나!"</td></tr>
+    <tr><td><b>4. 재기동</b></td><td>완전히 또렷하고 밝음.</td><td>"재기동 완료! 너희의 수학이… 나를 살렸어. 고마워, 복구팀."</td></tr>
+  </table>
+  <p style="font-size:9.5pt;color:#7a6e54;">※ 음성 클립이 없으면 운영자가 직접 읽어도 된다. 단계가 올라갈수록 <b>또렷하고 밝게</b> 읽는 것만 지키면 회복감이 전달된다.</p>
+</div>
+
+<!-- 3. 감정 곡선 -->
+<div class="page">
+  <p class="eyebrow">SECTION 3</p>
+  <h1 class="sec">감정 곡선 (Pacing)</h1>
+  <hr class="sec-rule">
+
+  <p class="lead">60분 동안 긴장과 성취가 번갈아 오도록 설계한다. 매 구역은 <b>'위기 인식 → 몰입 → 작은 승리'</b>의 작은 산을 그리고, 전체적으로는 배터리 감소가 만드는 큰 긴장선이 흐른다.</p>
+
+  <div class="curve-wrap">
+    <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+      <!-- 축 -->
+      <line x1="50" y1="260" x2="730" y2="260" stroke="#c9bd9f" stroke-width="2"/>
+      <line x1="50" y1="30" x2="50" y2="260" stroke="#c9bd9f" stroke-width="2"/>
+      <text x="40" y="40" font-size="12" fill="#7a6e54" text-anchor="end">고조</text>
+      <text x="40" y="258" font-size="12" fill="#7a6e54" text-anchor="end">평온</text>
+      <!-- 감정 곡선 (작은 산 4개 + 우상향) -->
+      <path d="M50,240
+               C90,235 110,150 150,150
+               C175,150 180,200 205,205
+               C240,160 250,110 300,110
+               C330,110 335,170 360,178
+               C400,130 410,80 470,80
+               C500,80 505,150 530,160
+               C575,95 590,55 650,50
+               C680,48 700,90 710,40"
+            fill="none" stroke="#2f6b4f" stroke-width="3.5"/>
+      <!-- 절정 마커 -->
+      <circle cx="150" cy="150" r="5" fill="#3a6ea5"/>
+      <circle cx="300" cy="110" r="5" fill="#7a5aa6"/>
+      <circle cx="470" cy="80" r="5" fill="#b06a3a"/>
+      <circle cx="710" cy="40" r="6" fill="#b08a3e"/>
+      <!-- 구역 라벨 -->
+      <text x="100" y="285" font-size="11" fill="#2f6b4f" text-anchor="middle">도입</text>
+      <text x="150" y="138" font-size="10.5" fill="#3a6ea5" text-anchor="middle">눈</text>
+      <text x="300" y="98" font-size="10.5" fill="#7a5aa6" text-anchor="middle">뇌</text>
+      <text x="470" y="68" font-size="10.5" fill="#b06a3a" text-anchor="middle">몸</text>
+      <text x="690" y="30" font-size="11" fill="#b08a3e" text-anchor="middle">재기동</text>
+      <text x="390" y="285" font-size="11" fill="#7a6e54" text-anchor="middle">— 배터리 감소가 만드는 지속 긴장선 —</text>
+    </svg>
+    <p class="curve-cap">각 구역은 작은 성취의 봉우리를, 전체는 우상향 — 마지막 재기동에서 최고조에 도달한다.</p>
+  </div>
+
+  <h2>구간별 의도</h2>
+  <table>
+    <tr><th style="width:26mm;">구간</th><th>학생의 감정</th><th>연출 장치</th></tr>
+    <tr><td class="zone-cell z-tut">도입</td><td>당혹 → 사명감</td><td>암전, 아라의 끊기는 음성, 배터리 100% 점등 시작</td></tr>
+    <tr><td class="zone-cell z-eye">눈</td><td>혼란 → 첫 성취</td><td>뒤집힌 화면, 코드 입력 시 1구역 조명 점등 + 아라 시각 회복 멘트</td></tr>
+    <tr><td class="zone-cell z-brain">뇌</td><td>집중 → 통쾌함</td><td>함정 경로의 긴장, 최단 경로 발견 시 효과음 + 아라 또렷해짐</td></tr>
+    <tr><td class="zone-cell z-body">몸</td><td>긴장 → 환호</td><td>로보독 실제 보행(물리적 클라이맥스), 목표 타일 정지 시 환호 유도</td></tr>
+    <tr><td class="zone-cell z-fin">재기동</td><td>벅참 → 카타르시스</td><td>부팅 연출 영상, 아라 완전 각성 음성, 출구 자동 해제</td></tr>
+  </table>
+
+  <h2>실패·정체 시 서사 보호</h2>
+  <p>막혔을 때도 서사가 깨지지 않도록, 힌트를 <b>'아라의 신호'</b>로 포장한다. "아라가 희미하게 신호를 보내요…"(1차) → "아라가 방법을 알려주려 해요"(2차) → "아라가 마지막 힘을 짜냅니다"(3차). 실패는 <b>'정보'</b>로 재프레이밍한다: "그 길은 막혔다는 걸 알아냈어 — 그것도 발견이야."</p>
+</div>
+
+<!-- 4. 퍼즐별 서사 정당화 -->
+<div class="page">
+  <p class="eyebrow">SECTION 4</p>
+  <h1 class="sec">퍼즐별 서사 정당화 <span class="tag">왜 이 문제가 이 방에</span></h1>
+  <hr class="sec-rule">
+
+  <p class="lead">각 퍼즐은 '수학 문제'이기 전에 '아라를 살리는 이유'가 있어야 한다. 아래는 메커니즘(무엇을 푸는가)과 서사(왜 푸는가)를 짝지은 표다.</p>
+
+  <table>
+    <tr><th style="width:22mm;">구역</th><th style="width:42mm;">수학 메커니즘</th><th>서사적 이유 (왜 지금, 왜 여기서)</th></tr>
+    <tr>
+      <td class="zone-cell z-tut">퍼즐 0<br>튜토리얼</td>
+      <td>좌표 읽기 (가로, 세로)</td>
+      <td>아라가 저전력이라 <b>좌표로만 소통 가능</b>하다. 좌표를 못 읽으면 아라와 대화 자체가 안 된다 — '공용 언어'를 배우는 첫 관문.</td>
+    </tr>
+    <tr>
+      <td class="zone-cell z-eye">퍼즐 1<br>눈</td>
+      <td>대칭·회전·좌표 복원</td>
+      <td>아라의 <b>시각 센서가 거울처럼 뒤집히고 돌아가</b> 세상을 거꾸로 본다. 변환을 되돌려 원래 좌표를 복원해야 아라가 '제대로 보게' 된다.</td>
+    </tr>
+    <tr>
+      <td class="zone-cell z-brain">퍼즐 2<br>뇌</td>
+      <td>경우의 수·최단 경로</td>
+      <td>아라의 <b>사고 회로가 목표까지 길을 못 찾는다</b>. 가능한 모든 경로 중 최선을 골라줘야 뇌가 '판단하는 법'을 되찾는다.</td>
+    </tr>
+    <tr>
+      <td class="zone-cell z-body">퍼즐 3<br>몸</td>
+      <td>정비례·일차함수</td>
+      <td>아라의 <b>구동부가 보정값을 잃어</b> 한 걸음이 어긋난다. 보폭을 수학으로 맞춰야 아라가 '정확히 움직이게' 된다.</td>
+    </tr>
+    <tr>
+      <td class="zone-cell z-fin">최종<br>재기동</td>
+      <td>세 코드 통합</td>
+      <td>눈·뇌·몸이 따로 살아났을 뿐 — <b>하나로 통합</b>해야 아라가 진짜 깨어난다. 세 구역의 수학이 하나의 생명으로 합쳐지는 순간.</td>
+    </tr>
+  </table>
+
+  <h2>서사 일관성 점검 (설계 원칙)</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pt">① 내용 교체 가능성</div>
+      <p>'눈·뇌·몸' 은유는 다른 수학 주제로 바꿔도 유지된다. 예: 눈=도형, 뇌=논리, 몸=측정. 서사 틀은 보존하고 내용만 교체할 수 있다.</p>
+    </div>
+    <div class="pillar">
+      <div class="pt">② 인과 사슬 보존</div>
+      <p>각 모듈 복구가 다음 모듈의 전제가 된다(눈으로 봐야 → 뇌가 길을 찾고 → 몸이 움직인다). 순서를 바꾸면 이야기가 깨진다.</p>
+    </div>
+    <div class="pillar">
+      <div class="pt">③ 조건부 활성화</div>
+      <p>각 방은 '코드 입력'이라는 조건에서만 다음으로 열린다. 서사적으로는 '모듈이 살아나야 다음이 깨어난다'로 정당화된다.</p>
+    </div>
+    <div class="pillar">
+      <div class="pt">④ 감정 보상</div>
+      <p>모든 정답에는 즉각적 서사 보상(조명·음성·아라 회복)이 따른다. 수학적 성공 = 서사적 진전이 1:1로 묶인다.</p>
+    </div>
+  </div>
+
+  <p class="foot">
+    검증 범위 — 설계서 v0.1 본문에 근거한 콘텐츠 인스턴스(제3층) 서사 설계다. 이 서사를 'AI/로봇 테마 → 수학 게임' 재사용 규칙으로 올리려면 도메인 어댑터(제2층) 작업이 별도로 필요하다(미확정).
+    음성 클립·연출 영상·조명 제어 등 물리 연출 사양은 후속 확정 항목이며, 현장 판단이 우선한다.
+  </p>
+</div>
+
+
+<!-- ===== 수정 이력 (v0.2) ===== -->
+<div style="max-width:200mm;margin:6mm auto 0;padding:5mm 6mm;background:#f4efe2;border:1px solid #c9bd9f;border-radius:5px;font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;page-break-inside:avoid;">
+  <div style="font-size:8.5pt;letter-spacing:.16em;color:#b08a3e;font-weight:700;text-transform:uppercase;margin-bottom:3mm;">◆ 문서 수정 이력 · Version History</div>
+  <table style="width:100%;border-collapse:collapse;font-size:9.3pt;color:#16261d;">
+    <tr style="background:#e7ddc6;">
+      <th style="border:1px solid #c9bd9f;padding:2mm 3mm;text-align:left;width:18mm;">버전</th>
+      <th style="border:1px solid #c9bd9f;padding:2mm 3mm;text-align:left;width:26mm;">날짜</th>
+      <th style="border:1px solid #c9bd9f;padding:2mm 3mm;text-align:left;">변경 내용</th>
+    </tr>
+    <tr>
+      <td style="border:1px solid #c9bd9f;padding:2mm 3mm;font-weight:700;color:#2f6b4f;">v0.2 <span style="font-size:7.5pt;background:#2f6b4f;color:#fff;padding:.3mm 2mm;border-radius:8px;">현재</span></td>
+      <td style="border:1px solid #c9bd9f;padding:2mm 3mm;">2026-06-27</td>
+      <td style="border:1px solid #c9bd9f;padding:2mm 3mm;">특정 기관명·고유명 제거 → 일반 표현("우리 학교") 으로 교체. 어느 학교에서나 사용 가능하도록 일반화.</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #c9bd9f;padding:2mm 3mm;color:#7a6e54;">v0.1</td>
+      <td style="border:1px solid #c9bd9f;padding:2mm 3mm;color:#7a6e54;">2026-06-27</td>
+      <td style="border:1px solid #c9bd9f;padding:2mm 3mm;color:#7a6e54;">초판. 골든샘플 설계서 v0.1 기반 운영 키트로 작성.</td>
+    </tr>
+  </table>
+</div>
+
+</body>
+</html>

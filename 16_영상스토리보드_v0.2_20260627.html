@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI를 깨워라 · 영상 스토리보드</title>
+<style>
+  :root{
+    --ink:#16261d;--moss:#2f6b4f;--moss-dk:#1f4a37;--gold:#b08a3e;
+    --parch:#f4efe2;--parch-dk:#e7ddc6;--line:#c9bd9f;--danger:#9a4a2f;
+    --eye:#3a6ea5;--brain:#7a5aa6;--body:#b06a3a;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:var(--ink);background:#cdbf9d;margin:0;padding:8mm;}
+  .page{width:210mm;min-height:297mm;margin:0 auto 8mm;background:#fff;padding:14mm 15mm;}
+  .header{background:radial-gradient(circle at 50% 25%, rgba(176,138,62,.14), transparent 60%),var(--moss-dk);
+    color:var(--parch);border-radius:5px;padding:8mm;text-align:center;margin-bottom:7mm;}
+  .header .eyebrow{font-size:9.5pt;letter-spacing:.22em;color:var(--gold);font-weight:700;}
+  .header h1{font-size:21pt;color:#fff;margin:2mm 0 1mm;}
+  .header p{font-size:10pt;color:var(--parch-dk);margin:0;line-height:1.6;}
+  h2{font-size:14pt;color:var(--moss-dk);margin:6mm 0 3mm;border-left:4px solid var(--gold);padding-left:3mm;}
+  p{font-size:10.5pt;line-height:1.65;}
+  .lead{font-size:10.5pt;color:#5a503d;background:var(--parch-dk);border-left:4px solid var(--gold);
+    padding:4mm 5mm;border-radius:3px;line-height:1.65;}
+
+  .board{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:3mm 0;}
+  .shot{border:1px solid var(--line);border-radius:5px;overflow:hidden;break-inside:avoid;background:var(--parch);}
+  .shot-head{background:var(--moss-dk);color:#fff;padding:2mm 4mm;display:flex;justify-content:space-between;align-items:center;}
+  .shot-head .no{font-size:9.5pt;font-weight:800;}
+  .shot-head .dur{font-size:8.5pt;background:rgba(255,255,255,.2);padding:.4mm 2.5mm;border-radius:8px;}
+  /* 화면 프레임 모형 */
+  .frame{aspect-ratio:16/9;background:#1a1f1c;display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;}
+  .frame .vis{color:#cfd8d2;font-size:8.5pt;text-align:center;padding:3mm;line-height:1.4;}
+  .frame.dark .vis{color:#6a7a70;}
+  .frame.bright{background:radial-gradient(circle,#f4d97a,#b08a3e);}
+  .frame.bright .vis{color:#3a2e10;}
+  .shot-body{padding:3mm 4mm;}
+  .row{font-size:8.8pt;line-height:1.5;margin-bottom:1.5mm;}
+  .row b{color:var(--moss-dk);}
+  .cap{font-size:8.5pt;font-style:italic;color:var(--danger);background:#fff;border:1px dashed var(--line);
+    border-radius:3px;padding:1.5mm 2.5mm;margin-top:1.5mm;}
+  table{width:100%;border-collapse:collapse;font-size:9.3pt;margin:2mm 0 4mm;}
+  th,td{border:1px solid var(--line);padding:2.5mm 3mm;text-align:left;vertical-align:top;}
+  th{background:var(--parch-dk);color:var(--moss-dk);font-weight:700;}
+  .foot{margin-top:8mm;font-size:8.3pt;color:#7a6e54;border-top:1px solid var(--line);padding-top:3mm;line-height:1.5;}
+  @media print{body{background:#fff;padding:0;}.page{margin:0;}@page{size:A4;margin:13mm;}}
+</style>
+</head>
+<body>
+
+<!-- 인트로 -->
+<div class="page">
+  <div class="header">
+    <p class="eyebrow">VIDEO STORYBOARD · 외주 제작 사양</p>
+    <h1>부팅 영상 스토리보드</h1>
+    <p>AI를 깨워라 v0.2 · 도입 인트로 + 엔딩 재기동 영상<br>(영상 제작은 외부 도구 영역 — 이 문서는 컷·자막·사운드·길이의 제작 사양)</p>
+  </div>
+
+  <p class="lead">두 개의 짧은 영상이 게임의 처음과 끝을 장식한다. <b>인트로</b>(약 40초)는 사건과 미션을 각인시키고, <b>엔딩</b>(약 30초)은 재기동의 카타르시스를 준다. 아래는 영상 제작자가 바로 콘티로 쓸 수 있는 컷 단위 명세다.</p>
+
+  <h2>① 인트로 영상 — "정전, 그리고 아라" (약 40초)</h2>
+  <div class="board">
+    <div class="shot">
+      <div class="shot-head"><span class="no">CUT 1</span><span class="dur">0:00–0:08</span></div>
+      <div class="frame dark"><div class="vis">평온한 연구실 내부<br>모니터에 'ARA SYSTEM ONLINE'<br>은은한 푸른 빛</div></div>
+      <div class="shot-body">
+        <div class="row"><b>화면</b> 정상 가동 중인 AI 시스템, 안정적 UI</div>
+        <div class="row"><b>사운드</b> 잔잔한 전자 앰비언트(SQ01)</div>
+        <div class="cap">자막: "어느 평범한 날의 연구실…"</div>
+      </div>
+    </div>
+    <div class="shot">
+      <div class="shot-head"><span class="no">CUT 2</span><span class="dur">0:08–0:16</span></div>
+      <div class="frame dark"><div class="vis">화면 깜빡임 → 급격한 암전<br>경고창 'POWER FAILURE'<br>붉은 점멸</div></div>
+      <div class="shot-body">
+        <div class="row"><b>화면</b> 정전 발생, 시스템 다운 글리치</div>
+        <div class="row"><b>사운드</b> 끊김음 '지직-퍽'(SQ02)</div>
+        <div class="cap">자막: "그런데… 갑자기."</div>
+      </div>
+    </div>
+    <div class="shot">
+      <div class="shot-head"><span class="no">CUT 3</span><span class="dur">0:16–0:28</span></div>
+      <div class="frame dark"><div class="vis">분리되는 3개 모듈 아이콘<br>👁 🧠 🦿 각각 꺼짐<br>'EYE/BRAIN/BODY OFFLINE'</div></div>
+      <div class="shot-body">
+        <div class="row"><b>화면</b> 눈·뇌·몸 모듈이 하나씩 오프라인</div>
+        <div class="row"><b>사운드</b> 하강음 + 노이즈(SQ03)</div>
+        <div class="cap">자막: "아라가 눈도, 뇌도, 몸도 잃었다."</div>
+      </div>
+    </div>
+    <div class="shot">
+      <div class="shot-head"><span class="no">CUT 4</span><span class="dur">0:28–0:40</span></div>
+      <div class="frame dark"><div class="vis">배터리 게이지 100%<br>'BACKUP 60:00' 카운트다운 시작<br>"복구팀을 기다립니다"</div></div>
+      <div class="shot-body">
+        <div class="row"><b>화면</b> 백업 전력 타이머 등장, 미션 제시</div>
+        <div class="row"><b>사운드</b> 긴장 고조 → BGM 전환</div>
+        <div class="cap">자막: "백업 60분. 깨울 수 있는 건 — 수학뿐."</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>② 인트로 제작 사양</h2>
+  <table>
+    <tr><th style="width:30mm;">항목</th><th>권장</th></tr>
+    <tr><td>총 길이</td><td>약 40초 (±10초)</td></tr>
+    <tr><td>해상도/비율</td><td>1920×1080, 16:9 (프로젝터/TV 기준)</td></tr>
+    <tr><td>스타일</td><td>모션그래픽 위주(실사 불필요). 청색→적색→암전 톤</td></tr>
+    <tr><td>자막</td><td>한글, 가독성 높은 굵은 산세리프. 큰 글씨</td></tr>
+    <tr><td>제작 도구(예시)</td><td>모션그래픽 템플릿, 프레젠테이션 애니메이션, 생성형 영상 도구 등 — 외부 영역</td></tr>
+  </table>
+</div>
+
+<!-- 엔딩 -->
+<div class="page">
+  <h2>③ 엔딩 영상 — "재기동" (약 30초)</h2>
+  <div class="board">
+    <div class="shot">
+      <div class="shot-head"><span class="no">CUT 1</span><span class="dur">0:00–0:08</span></div>
+      <div class="frame dark"><div class="vis">통합 코드 입력됨<br>3개 모듈 아이콘 순차 점등<br>👁→🧠→🦿</div></div>
+      <div class="shot-body">
+        <div class="row"><b>화면</b> 눈·뇌·몸이 하나씩 다시 켜짐</div>
+        <div class="row"><b>사운드</b> 부팅 상승음(SQ10)</div>
+        <div class="cap">자막: "복구 시퀀스 시작…"</div>
+      </div>
+    </div>
+    <div class="shot">
+      <div class="shot-head"><span class="no">CUT 2</span><span class="dur">0:08–0:18</span></div>
+      <div class="frame bright"><div class="vis">화면 전체 밝아짐<br>'ARA SYSTEM REBOOT 100%'<br>밝은 각성 빛</div></div>
+      <div class="shot-body">
+        <div class="row"><b>화면</b> 시스템 풀 가동, 화사한 UI 복귀</div>
+        <div class="row"><b>사운드</b> 밝은 각성 차임 + BGM(SQ11)</div>
+        <div class="cap">자막: "재기동 완료!"</div>
+      </div>
+    </div>
+    <div class="shot">
+      <div class="shot-head"><span class="no">CUT 3</span><span class="dur">0:18–0:26</span></div>
+      <div class="frame bright"><div class="vis">아라 시각 심볼(◬) 환하게<br>"고마워, 복구팀"</div></div>
+      <div class="shot-body">
+        <div class="row"><b>화면</b> 아라의 감사 메시지, 따뜻한 분위기</div>
+        <div class="row"><b>사운드</b> 아라 음성 T10 + BGM</div>
+        <div class="cap">자막: "너희의 수학이 — 나를 살렸어."</div>
+      </div>
+    </div>
+    <div class="shot">
+      <div class="shot-head"><span class="no">CUT 4</span><span class="dur">0:26–0:30</span></div>
+      <div class="frame bright"><div class="vis">출구 잠금 해제 🔓<br>'EXIT UNLOCKED'</div></div>
+      <div class="shot-body">
+        <div class="row"><b>화면</b> 출구 개방, 미션 성공 마크</div>
+        <div class="row"><b>사운드</b> 잠금 해제음 + 팡파르</div>
+        <div class="cap">자막: "MISSION COMPLETE"</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>④ 공통 제작 메모</h2>
+  <table>
+    <tr><th style="width:30mm;">항목</th><th>내용</th></tr>
+    <tr><td>두 영상 톤 대비</td><td>인트로=어둡고 긴장 / 엔딩=밝고 따뜻 — 명확히 대비시켜 회복의 카타르시스 강조</td></tr>
+    <tr><td>심볼 일관성</td><td>아라 심볼(◬)·모듈 아이콘(👁🧠🦿)을 인트로·엔딩·인쇄물에서 동일하게 사용</td></tr>
+    <tr><td>음성 동기화</td><td>엔딩 CUT3는 아라 음성 트랙 T10과 입/자막 타이밍 맞추기</td></tr>
+    <tr><td>영상 없이 운영 시</td><td>정적 슬라이드 2장(인트로용·엔딩용)으로 대체 + 운영자 내레이션 + 아라 음성. 영상은 '있으면 좋은' 요소</td></tr>
+  </table>
+
+  <p class="foot">검증 범위 — 실전 대본 v0.2의 도입·재기동 장면에 근거한 영상 콘티다(콘텐츠 인스턴스/제3층). 실제 영상 제작·렌더링·저작권은 외부 영역이며, 본 문서는 발주·제작용 사양에 해당한다.</p>
+</div>
+</body>
+</html>
